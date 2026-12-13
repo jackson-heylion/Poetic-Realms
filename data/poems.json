@@ -2858,7 +2858,7 @@
       "hardness": "H3",
       "visualBrief": "高山寺桃花与山下季节反差",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2886,7 +2886,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "where-spring-went-3d",
+          "title": "春归此山 · 3D 大林春迟",
+          "path": "scenes/dalinsi/where-spring-went-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（青桃、花枝、花蕊建模与渲染核图）",
+            "WebGL 实景运镜、山谷气流与花瓣飘落"
+          ],
+          "status": "prototype",
+          "description": "山下只剩一颗青桃，山门里有一树春花。沿石径登高，再从枝头回望，低处的绿荫与高处的花开落在同一眼里。可拖转、停留或点归位重看。"
+        }
+      ]
     },
     {
       "id": "guyuan",
