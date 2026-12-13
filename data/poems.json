@@ -536,7 +536,7 @@
       "hardness": "H3",
       "visualBrief": "辽阔草原、云影掠地与牛羊群",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -563,7 +563,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "where-the-grass-bows-3d",
+          "title": "草低见影 · 3D 敕勒川",
+          "path": "scenes/chile-ge/where-the-grass-bows-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 阴山起伏、云影与逐株风场",
+            "牛羊关节、低头啃草、草原牧帐与地形拾取"
+          ],
+          "status": "prototype",
+          "description": "从阴山脚下抬眼看云，再降到草尖。风把前排长草压低，原来藏在后面的牛羊才露出来。点草地引一道风，拖动转身，双指或滚轮推近。点川、天、野、风或拖细线选段。山势、草场与牧帐为艺术演绎。"
+        }
+      ]
     },
     {
       "id": "shanzhong-zashi",
