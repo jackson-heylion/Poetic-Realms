@@ -142,7 +142,7 @@
       "hardness": "H4",
       "visualBrief": "洞庭秋波、飘落木叶与朦胧神话气息",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -188,7 +188,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "waterborne-vigil",
+          "title": "水中之室",
+          "path": "scenes/chuci-xiangfuren/waterborne-vigil.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "OpenAI Image Generation",
+            "Canvas 2D",
+            "JS 水面折射与分层投影"
+          ],
+          "status": "prototype",
+          "description": "一叶小舟自晚霞驶向北渚。水中先有倒影，岸上却无人；等荷盖兰堂也散了，送一枝杜若去远方。按住湖面唤起幻影，轻点拨水，拖动移舟；末章轻点可送出杜若。取意于原诗，非实景复原。"
+        }
+      ]
     },
     {
       "id": "jiangnan-cailian",
