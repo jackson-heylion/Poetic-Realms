@@ -4514,7 +4514,7 @@
       "hardness": "H2",
       "visualBrief": "暮春各色繁花竞放",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4550,7 +4550,21 @@
         "mode": "online-text-reviewed",
         "warning": "依据可查的在线电子文本核对，未与权威纸本古籍逐字校勘；异文见 sourceNote。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-other-flowers-3d",
+          "title": "春天的雪 · 3D 晚春",
+          "path": "scenes/wannchun/the-other-flowers-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（牡丹皱瓣和花心、杨絮、榆钱薄翅与叶脉）",
+            "分层花瓣张合、绒丝和薄翅随局部风场旋转、追踪实物落点"
+          ],
+          "status": "prototype",
+          "description": "凋落的红花旁，紫牡丹一层层打开。风吹过榆钱和杨絮，一院飞白，最后一缕轻轻停在花心。轻触可催起风。"
+        }
+      ]
     },
     {
       "id": "wanghuchunyu",
