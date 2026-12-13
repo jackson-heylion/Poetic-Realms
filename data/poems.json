@@ -2224,7 +2224,7 @@
       "hardness": "H4",
       "visualBrief": "终南连峰与云霭变化",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2254,7 +2254,22 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "through-the-green-haze-3d",
+          "title": "回望 · 3D 终南",
+          "path": "scenes/zhongnanshan/through-the-green-haze-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（主峰石脊、风松与竹编斗笠，Cycles 核图）",
+            "层峦、云层体积采样与移动日照",
+            "近岸问宿、木柴与归路手势"
+          ],
+          "status": "prototype",
+          "description": "翻过终南，看白云在身后合拢、青霭在眼前散开。拖转环望，点山、云、壑、问回看，末段轻点溪水起波。"
+        }
+      ]
     },
     {
       "id": "weichen",
