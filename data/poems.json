@@ -203,8 +203,21 @@
       },
       "scenes": [
         {
+          "id": "dongting-crossing-3d",
+          "title": "洞庭一渡 · 3D 水境",
+          "path": "scenes/chuci-xiangfuren/dongting-crossing-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 透视相机与多通道水面反射折射",
+            "程序化实体网格、人物关节与离线纹理"
+          ],
+          "status": "prototype",
+          "description": "迎候的人独自摇舟。木叶落水，湖上升起一座荷叶覆顶的兰堂；女子伸手时，小舟仍在阶外。堂影消散，只剩一束杜若。拖动绕舟，双指或滚轮推近，轻点湖面拨水；可拖细线或点望、渡、堂、遗重看。衣饰、舟与水中幻境取意于诗，不作史实复原。"
+        },
+        {
           "id": "waterborne-vigil",
-          "title": "水中之室",
+          "title": "水中之室 · 2D 分层影像",
           "path": "scenes/chuci-xiangfuren/waterborne-vigil.html",
           "model": "GPT-6.3 Astra（max）",
           "tools": [
