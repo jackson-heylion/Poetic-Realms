@@ -894,6 +894,19 @@
       },
       "scenes": [
         {
+          "id": "river-of-clouds-3d",
+          "title": "一日千里 · 3D 白帝城",
+          "path": "scenes/baidicheng/river-of-clouds-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 夔门城楼、曲峡与行舟倒影",
+            "骨节行舟、猿攀枝与 Web Audio 合成回声"
+          ],
+          "status": "prototype",
+          "description": "红门下辞城，沿江入峡。看长臂猿在两岸呼应，回头已是重重山影。点城、江、猿、山换景，拖动环望，双指缩放。轻触水面生波，听声键可收听合成猿啼。人物、城楼及航路为诗意演绎。"
+        },
+        {
           "id": "dawn-through-kuimen",
           "title": "夔门晓发",
           "path": "scenes/baidicheng/dawn-through-kuimen.html",
