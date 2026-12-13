@@ -3289,7 +3289,7 @@
       "hardness": "H4",
       "visualBrief": "黄河急流、泥沙与河湾",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3317,7 +3317,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-river-of-stars-3d",
+          "title": "一沙入汉 · 3D 浪淘沙",
+          "path": "scenes/langtaosha/the-river-of-stars-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（捆扎木筏、双轴织机、梭子、牛与曲角）",
+            "MakeHuman hm08 CC0（脸颈底网）· 骨骼袖袍与织梭"
+          ],
+          "status": "prototype",
+          "description": "循九曲河道，追一只木筏。黄沙随浪卷上银河，交到织女穿梭的手中。可拖动停镜，逐段回看。"
+        }
+      ]
     },
     {
       "id": "fengqiao",
