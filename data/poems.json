@@ -1803,7 +1803,7 @@
       "hardness": "H4",
       "visualBrief": "广阔平野、星空低垂与月下江流",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1833,7 +1833,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "adrift-under-the-stars-3d",
+          "title": "星垂 · 3D 孤舟",
+          "path": "scenes/lyuye/adrift-under-the-stars-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 微风岸草、星群与月涌江纹",
+            "孤舟系缆、灯下卷书与沙鸥掠江"
+          ],
+          "status": "prototype",
+          "description": "草尖透出一盏灯，沿缆绳看见独舟和桅顶。江阔星低，诗人合起卷轴，沙鸥飞向远水。点岸、星、卷、鸥回看，拖动环望，轻点江水，双指推近。"
+        }
+      ]
     },
     {
       "id": "deng-yueyanglou",
