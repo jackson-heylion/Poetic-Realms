@@ -3479,7 +3479,7 @@
       "hardness": "H2",
       "visualBrief": "春风下的高柳与飘荡嫩枝",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3507,7 +3507,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "tailored-by-wind-3d",
+          "title": "谁裁出 · 3D 柳下裁春",
+          "path": "scenes/yongliu/tailored-by-wind-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（根瘤主干、细叶叶脉和春芽、绣剪、丝线轴）",
+            "骨架垂枝、叶片舒展变形、庭院日影与绣穗"
+          ],
+          "status": "prototype",
+          "description": "高柳万条，镜头沿一段柳丝滑入芽尖，嫩叶在春风里舒展开来。回到绣案上，只见丝穗拂过一把始终没动的绣剪。可环看树下、叶脉与绣案。"
+        }
+      ]
     },
     {
       "id": "shanxing",
