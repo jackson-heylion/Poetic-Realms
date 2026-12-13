@@ -2466,7 +2466,7 @@
       "hardness": "H3",
       "visualBrief": "夜泊江面、低天远树与水月",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2494,7 +2494,22 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "moon-in-reach-3d",
+          "title": "近月 · 3D 建德江",
+          "path": "scenes/jiandejiang/moon-in-reach-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（搭接船板、弯竹篷和缆绳，Cycles 核图）",
+            "平面镜像相机、动态波面与水月反光",
+            "临水探手、挂桨和苇洲烟岚"
+          ],
+          "status": "prototype",
+          "description": "移舟泊入薄雾，暮客俯看水中明月。拖转视角，点四景回看，轻触江水生涟漪。"
+        }
+      ]
     },
     {
       "id": "guogurenzhuang",
