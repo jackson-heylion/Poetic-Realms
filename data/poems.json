@@ -1245,7 +1245,7 @@
       "hardness": "H5",
       "visualBrief": "梦境巨山、云海与超现实尺度",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1293,7 +1293,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "stone-gates-of-dream-3d",
+          "title": "石扇中开 · 3D 天姥",
+          "path": "scenes/tianmu/stone-gates-of-dream-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 山湖与青云梯、石门双铰链",
+            "云海、仙台、惊起的旅人和白鹿"
+          ],
+          "status": "prototype",
+          "description": "从云里望见天姥，飞过月下的湖，沿青云梯入山。双扇石门向两边转开，金银台上衣袂飘动，转眼只剩枕席和窗前白鹿。馆藏全文随景播放，镜头选取几处转折。拖动环望，双指或滚轮缩放，点梦、登、开、醒切换。"
+        }
+      ]
     },
     {
       "id": "shudao",
