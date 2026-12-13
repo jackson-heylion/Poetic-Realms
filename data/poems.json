@@ -1114,7 +1114,7 @@
       "hardness": "H3",
       "visualBrief": "半轮秋月映入缓流江水",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1142,7 +1142,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "half-moon-beyond-the-bend-3d",
+          "title": "月隐江弯 · 3D 峨眉",
+          "path": "scenes/emeishan-yue/half-moon-beyond-the-bend-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 峡江、半轮月和渡灯",
+            "三维山岭遮月、秋叶入水与小舟夜发"
+          ],
+          "status": "prototype",
+          "description": "隔着枫枝仰望半轮秋月，沿一片落叶看月影碎成水光。人从清溪夜发，山回月隐，江边灯火接住小舟。点月、影、舟、思换景，拖动环望，双指或滚轮缩放，轻触水面起涟漪。路线为诗意演绎。"
+        }
+      ]
     },
     {
       "id": "ye-su-shansi",
