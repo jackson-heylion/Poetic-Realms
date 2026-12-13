@@ -3671,7 +3671,7 @@
       "hardness": "H3",
       "visualBrief": "秦淮河雾月、临水酒家与夜舟",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3699,7 +3699,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "song-over-silver-3d",
+          "title": "曲隔一江 · 3D 秦淮夜泊",
+          "path": "scenes/boqinhuai/song-over-silver-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（曲项琵琶、鎏金花纹、四弦拨子、客舟与船篷）",
+            "MakeHuman hm08 人物面部及形变（CC0）、骨骼衣袖、实时水面反照与原创拟弦音"
+          ],
+          "status": "prototype",
+          "description": "月下细沙、缆绳收紧、对岸拨弦。跟着一支重来的短曲，从红灯下退回冷色的船头。默认静音；可点右侧听弦声，曲调为场景新作，并非古曲复原。"
+        }
+      ]
     },
     {
       "id": "qiuxi",
