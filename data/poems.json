@@ -378,7 +378,7 @@
       "hardness": "H3",
       "visualBrief": "暮色田畴、村落归烟与鸡犬",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -411,7 +411,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "home-at-dusk-3d",
+          "title": "柴门有信 · 3D 归田",
+          "path": "scenes/guiyuan-tianju/home-at-dusk-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 麦浪、桑枝、暮烟与日影",
+            "关节行走、柴门开合、迎犬与上枝的鸡"
+          ],
+          "status": "prototype",
+          "description": "披一身晚照，从南野回家。风过麦穗，柴扉一开，黄犬先跑来接人；转出村烟，公鸡已跃上桑树低枝。拖动环望，轻点唤犬，双指或滚轮推近；可拖细线或点田、庐、烟、归选段。人物、村舍与田园时序为诗意演绎，不作历史复原。"
+        }
+      ]
     },
     {
       "id": "yinjiu-wu",
