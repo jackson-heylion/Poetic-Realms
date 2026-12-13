@@ -2917,7 +2917,7 @@
       "hardness": "H3",
       "visualBrief": "草场野火后的春芽复苏",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2947,7 +2947,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "under-the-ashes-3d",
+          "title": "烧痕有春 · 3D 古道送别",
+          "path": "scenes/guyuan/under-the-ashes-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（穗、火痕、春芽建模及渲染核图；人物采用 MakeHuman hm08 CC0 基础网格）",
+            "草浪枯荣、焦土焕青与双人骨骼步态"
+          ],
+          "status": "prototype",
+          "description": "一丛草由青到枯。火线掠过，焦黑的根边先探出一芽，春色才漫过通往荒城的路。送行者一停，另一个人越来越远。可拖转、停留或点归位重看。"
+        }
+      ]
     },
     {
       "id": "jiangxue",
