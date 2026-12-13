@@ -1744,7 +1744,7 @@
       "hardness": "H2",
       "visualBrief": "繁花压枝、蝶舞江边小径",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1772,7 +1772,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "beneath-a-bending-bough-3d",
+          "title": "花蹊 · 3D 寻芳",
+          "path": "scenes/jiangpan-xunhua/beneath-a-bending-bough-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 江岸花径、承重花枝与蝶翼鳞纹",
+            "戏蝶落花、啼莺收尾与可选合成鸟鸣"
+          ],
+          "status": "prototype",
+          "description": "花枝低垂，走到跟前，先看见一双蝶翼。蝶从花瓣上离开，露出一只正在唱的黄莺。点蹊、枝、蝶、莺回看，拖动环望，双指推近，轻点放蝶，声音默认关闭。"
+        }
+      ]
     },
     {
       "id": "lyuye",
