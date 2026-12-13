@@ -1864,7 +1864,7 @@
       "hardness": "H4",
       "visualBrief": "岳阳楼眺洞庭、浩大湖面与云光",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1894,7 +1894,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "tears-over-dongting-3d",
+          "title": "凭轩 · 3D 洞庭",
+          "path": "scenes/deng-yueyanglou/tears-over-dongting-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 三层重檐、临湖石岸与日月倒影",
+            "凭轩行步、舟随涌动与垂泪细节"
+          ],
+          "status": "prototype",
+          "description": "从湖面升到楼上，看日月在水中交替，再望向无信可寄的一叶孤舟。镜头回到扶栏的老人，泪从眼角落下来。点楼、湖、舟、泪回看，拖动环望，双指推近。"
+        }
+      ]
     },
     {
       "id": "shanju-qiuyu",
