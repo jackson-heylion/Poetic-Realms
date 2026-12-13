@@ -327,6 +327,9 @@
   .fullscreen-button {
     top: 12px;
     left: 12px;
+    /* 部分嵌入场景只为宿主预留 82px；留足标题和 44px 触控区。 */
+    min-width: 44px;
+    padding-inline: 7px;
     font-size: 10px;
   }
   .gallery-caption {

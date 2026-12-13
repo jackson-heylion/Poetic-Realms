@@ -131,6 +131,8 @@ async function setup(search, catalogue = [poem]) {
     if (catalogue instanceof Error) throw catalogue;
     return catalogue;
   };
+  // Keep real timeout behaviour without holding Node open for the 75s slow-load fallback.
+  const schedule = (...args) => setTimeout(...args).unref();
   runInNewContext(source, {
     document,
     history,
@@ -139,9 +141,9 @@ async function setup(search, catalogue = [poem]) {
     URLSearchParams,
     PoeticRealmsData: { load },
     PoeticRealmsClipboard: { handleCopyClick() {}, toast() {} },
-    setTimeout,
+    setTimeout: schedule,
     clearTimeout,
-    window: { setTimeout },
+    window: { setTimeout: schedule },
     console: { error() {} },
     IntersectionObserver: class {
       observe() {}
