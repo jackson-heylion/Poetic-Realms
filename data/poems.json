@@ -1542,7 +1542,7 @@
       "hardness": "H3",
       "visualBrief": "春夜细雨、田畴滋润与晓时花木",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1572,7 +1572,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "night-rain-beneath-the-eaves-3d",
+          "title": "一灯听雨 · 3D 锦官城",
+          "path": "scenes/chunyu/night-rain-beneath-the-eaves-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 青苗、瓦当、江船与花瓣雨滴",
+            "雨夜至破晓、落水纹与舟火实时倒影"
+          ],
+          "status": "prototype",
+          "description": "檐下一滴初雨，落在随风低头的新苗上。夜色里，只有小船的一盏火还在水面摇。到晓光初起，枝头的红花才显出来。点檐、苗、灯、花切换，拖动环望，双指或滚轮推近，点水生纹。"
+        }
+      ]
     },
     {
       "id": "denggao",
