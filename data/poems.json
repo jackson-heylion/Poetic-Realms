@@ -5118,7 +5118,7 @@
       "hardness": "H3",
       "visualBrief": "夜行稻田、明月、蝉鸣与蛙声",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5150,7 +5150,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-lamp-beyond-the-bend-3d",
+          "title": "忽见灯火 · 3D 西江月",
+          "path": "scenes/xijiangyue/the-lamp-beyond-the-bend-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（鹊羽、稻穗、田蛙、青石、灯笼）",
+            "月夜稻浪、声囊联动与溪桥灯影"
+          ],
+          "status": "prototype",
+          "description": "鹊离枝，稻穗底下响起蛙声。几滴雨让田蛙跃进水里。路转到桥边，溪上先有灯影，树后才见茅店。可开启虫鸣与蛙声。"
+        }
+      ]
     },
     {
       "id": "yuanxi",
