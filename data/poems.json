@@ -2526,7 +2526,7 @@
       "hardness": "H3",
       "visualBrief": "田园村舍、青山外郭与稻田",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2556,7 +2556,23 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-ninth-day-3d",
+          "title": "重来 · 3D 故人庄",
+          "path": "scenes/guogurenzhuang/the-ninth-day-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（衣冠、酒盏、鸡黍与菊瓣，Cycles 核图）",
+            "MakeHuman hm08（CC0 人体网格）",
+            "黄菊花瓣舒展、推开轩窗与青山田垄",
+            "双人逆向关节和双盏同举"
+          ],
+          "status": "prototype",
+          "description": "从鸡黍小桌看向窗外村庄，两人举盏相约重阳。拖转视点、点四景回看，轻触引风动菊。"
+        }
+      ]
     },
     {
       "id": "dongtinghu",
