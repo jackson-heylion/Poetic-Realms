@@ -4025,7 +4025,7 @@
       "hardness": "H3",
       "visualBrief": "登楼俯瞰黄河与山后落日；诗意取景并非精确地理",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4053,7 +4053,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "one-more-storey-3d",
+          "title": "更上一层 · 3D 登鹳雀楼",
+          "path": "scenes/guanque/one-more-storey-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（斗栱、木梯、铜铃、望柱）",
+            "第一人称实阶登高、黄河多汊水面、高低层视线遮挡与群鸟振翅"
+          ],
+          "status": "prototype",
+          "description": "栏下的一段黄河忽然消失在屋脊之后。回头攀上十八级木阶，铜铃已在身下，另一道水湾才从远山下面露了出来。轻点可引风动铃。"
+        }
+      ]
     },
     {
       "id": "liangzhouci",
