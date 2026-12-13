@@ -3848,7 +3848,7 @@
       "hardness": "H2",
       "visualBrief": "长安高原落日与远城剪影",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3876,7 +3876,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-last-ray-3d",
+          "title": "一丈斜阳 · 3D 乐游原",
+          "path": "scenes/leyouyuan/the-last-ray-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（坊门、七级砖塔、挽马与车饰）",
+            "MakeHuman hm08 面颈（CC0）、马车关节、城坊群落与斜阳投影"
+          ],
+          "status": "prototype",
+          "description": "低首执缰，穿过里坊门，车轮沿着坡道一寸寸升高。城上落日从塔刹落到檐角，千家万户接住天色。轻点可催起原上风。"
+        }
+      ]
     },
     {
       "id": "chusai",
