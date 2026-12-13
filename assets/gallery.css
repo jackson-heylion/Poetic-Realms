@@ -148,15 +148,42 @@
   margin: 0;
   aspect-ratio: auto;
 }
+/* 多版本全屏：宿主切换版本、作品切换景别，各有一行，互不挡手。 */
+.gallery-stage[data-multiple="true"]:fullscreen {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  padding-top: env(safe-area-inset-top);
+}
+.gallery-stage[data-multiple="true"]:fullscreen iframe {
+  position: static;
+  grid-area: 2 / 1 / 3 / -1;
+  min-width: 0;
+  min-height: 0;
+}
+.gallery-stage[data-multiple="true"]:fullscreen .fullscreen-button {
+  position: static;
+  grid-area: 1 / 1;
+  margin: 4px 0 4px max(8px, env(safe-area-inset-left));
+}
 .gallery-stage .gallery-arrows {
-  position: absolute;
+  grid-area: 1 / 2;
   z-index: 2;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
+  justify-self: end;
+  align-items: center;
+  margin-right: max(8px, env(safe-area-inset-right));
+}
+.gallery-stage .gallery-arrows::before {
+  content: attr(data-version);
+  margin-right: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .gallery-stage .gallery-arrows .icon-button {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   color: inherit;
   border-color: #f8f5eb66;
   background: #172029cc;

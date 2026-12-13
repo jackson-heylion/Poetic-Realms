@@ -200,6 +200,16 @@ function key(key, options = {}) {
     ...options,
   };
 }
+assert.equal(nodes["#gallery-stage"].dataset.multiple, "true");
+assert.equal(nodes["#gallery-arrows"].dataset.version, "版本 2 / 2");
+for (const control of ["canvas", '[role="slider"]', "dialog"]) {
+  const seek = key("ArrowLeft", {
+    target: { closest: (selector) => selector.split(", ").includes(control) },
+  });
+  frame.contentDocument.events.keydown(seek);
+  assert.equal(seek.prevented, false, control + " keeps arrow controls");
+  assert.equal(frame.src, scenes[1].path);
+}
 const previous = key("ArrowLeft");
 frame.contentDocument.events.keydown(previous);
 assert.equal(frame.src, scenes[0].path, "iframe focus retains fullscreen navigation");

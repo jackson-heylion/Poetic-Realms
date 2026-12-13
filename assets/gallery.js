@@ -71,7 +71,9 @@ function setSelected(index) {
     scene.description || $("#gallery-brief").dataset.brief;
   $("#gallery-prev").disabled = scenes.length < 2;
   $("#gallery-next").disabled = scenes.length < 2;
-  $("#gallery-arrows").hidden = scenes.length < 2;
+  arrows.hidden = scenes.length < 2;
+  stage.dataset.multiple = String(scenes.length > 1);
+  arrows.dataset.version = "版本 " + (index + 1) + " / " + scenes.length;
   $("#gallery-standalone").href = scene.path;
   $("#gallery-standalone").hidden = false;
   $("#gallery-options")
@@ -154,7 +156,8 @@ function offset(delta) {
 function onNavigationKey(event) {
   if (document.fullscreenElement !== stage || scenes.length < 2) return;
   if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-  if (event.target?.closest?.("input, textarea, select, [contenteditable]"))
+  // 画布和时间轴各自需要方向键；仅在非交互区接管版本切换。
+  if (event.target?.closest?.('input, textarea, select, [contenteditable], canvas, [role="slider"], dialog'))
     return;
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   event.preventDefault();

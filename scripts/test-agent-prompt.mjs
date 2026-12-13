@@ -67,12 +67,14 @@ const app = read("assets/app.js");
 const detail = read("assets/poem-detail.js");
 const stage = read("assets/stage.js");
 
+const scriptPaths = [...index.matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)]
+  .map(([, path]) => path.replace(/\?v=[a-f0-9]{10}$/, ""));
 const order = [
   "assets/poems-data.js",
   "assets/agent-prompt.js",
   "assets/clipboard.js",
   "assets/stage.js",
-].map((f) => index.indexOf('src="' + f + '"'));
+].map((f) => scriptPaths.indexOf(f));
 assert(
   order.every((at, i) => at >= 0 && (i === 0 || at > order[i - 1])),
   "theatre must load shared scripts first",

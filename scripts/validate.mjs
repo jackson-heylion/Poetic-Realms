@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 import { Script } from "node:vm";
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -176,7 +177,13 @@ ok(
   index.includes('href="assets/site.css"'),
   "homepage stylesheet not relative",
 );
-ok(index.includes('src="assets/stage.js"'), "theatre script not loaded");
+// Keep the three changed entry assets cache-safe without accepting other paths.
+function checkAsset(page, attr, path) {
+  const tag = createHash("sha256").update(read(path)).digest("hex").slice(0, 10);
+  const ref = `${attr}="${path}?v=${tag}"`;
+  ok(page.includes(ref), `missing or stale asset; expected ${ref}`);
+}
+checkAsset(index, "src", "assets/stage.js");
 ok(
   index.includes("scenes/jiangxue/snow-mountains.html"),
   "homepage demo missing",
@@ -214,7 +221,8 @@ ok(
   "gallery.html is missing",
 );
 const gallery = read("gallery.html");
-ok(gallery.includes('src="assets/gallery.js"'), "gallery JS not loaded");
+checkAsset(gallery, "src", "assets/gallery.js");
+checkAsset(gallery, "href", "assets/gallery.css");
 ok(
   read("assets/poem-detail.js").includes("gallery.html?poem="),
   "catalogue must link to scene galleries",

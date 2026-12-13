@@ -88,6 +88,7 @@ function onKey(event) {
     setQuiet(!stage.classList.contains("is-quiet"));
   }
   if (event.key === "Escape") setQuiet(false);
+  if (target?.closest?.('canvas, [role="slider"], dialog')) return;
   if (event.key === "ArrowRight") {
     event.preventDefault();
     event.stopPropagation();
