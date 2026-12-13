@@ -4883,6 +4883,19 @@
       },
       "scenes": [
         {
+          "id": "wine-over-the-river-3d",
+          "title": "羽落酹江 · 3D 念奴娇",
+          "path": "scenes/chibi/wine-over-the-river-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（层状赤壁、江心礁石、羽扇与酒尊）",
+            "崖下回浪、羽扇与酹月的关节动画；MakeHuman hm08 面颈（CC0）"
+          ],
+          "status": "prototype",
+          "description": "一朵浪花涌到赤壁石下，化成羽扇。扇上白羽落尽，回到眼前的，是把酒洒进明月的白发人。可拖动转看，轻触江面添波。"
+        },
+        {
           "id": "red-cliff-reverie",
           "title": "赤壁惊涛",
           "path": "scenes/chibi/red-cliff-reverie.html",
