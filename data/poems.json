@@ -2799,7 +2799,7 @@
       "hardness": "H3",
       "visualBrief": "斜阳将江水分染青红与新月初上",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2827,7 +2827,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "river-in-a-dewdrop-3d",
+          "title": "一江入露 · 3D 初三夜",
+          "path": "scenes/mujiangyin/river-in-a-dewdrop-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（秋苇及露珠透镜建模、渲染核图）",
+            "江岸遮蔽与分光水面、折射露珠和球面弦月"
+          ],
+          "status": "prototype",
+          "description": "晚照从山坳穿出，近处是青色的暗水，远处铺开一线红。视线沿苇叶抵近一滴露，露中倒映山岸；再沿它的弯曲抬头看月。可拖转、停留或点归位重看。"
+        }
+      ]
     },
     {
       "id": "dalinsi",
