@@ -51,8 +51,11 @@ nav button{min-width:41px}#rail{min-width:30px}#tip{bottom:calc(var(--below) + 1
 @media(max-width:360px){nav button{min-width:33px}#view svg{display:none}#ui>header>div{gap:8px}#verse{font-size:16px}#reads b{font-size:27px}}
 @media(max-height:490px){#verse{font-size:17px}}
 @media(max-width:570px){#reads b{font-size:clamp(24px,6.93vw,28px);letter-spacing:.049em}#reads{gap:.52em}[data-gallery-embed] #reads{margin-left:76px}[data-gallery-embed] #reads b{font-size:23px}}@media(max-width:345px){#reads i{display:none}}
+#ui>header{text-shadow:0 1px 3px #15100ddd,0 0 9px #15100d9c}
+#ui:before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--top) + 85px);background:linear-gradient(#14141c54,transparent)}
+#home[data-held] svg{display:none}#home[data-held]:after{content:"归位";font-size:13px;color:#ffe7b3;letter-spacing:.05em}
 </style></head><body>
-<canvas id="world" tabindex="0" aria-label="拖动环望，双指缩放，轻点唤犬；左右箭头转动，上下移动视点，空格暂停。"></canvas>
+<canvas id="world" tabindex="0" aria-label="拖动后双击画面或按归位恢复自动运镜。拖动环望，双指缩放，轻点唤犬；左右箭头转动，上下移动视点，空格暂停。"></canvas>
 <section id="ui" data-scene-ui>
 <header><button id="reads" aria-label="打开《归园田居·其一》全诗"><span><b>归园田居</b><small>魏晋 · 陶渊明</small></span><i>其一</i></button><div>
 <button id="view" title="切换景别"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="4"/></svg><span>全村</span></button>
@@ -664,17 +667,36 @@ let d=low?.93:min(1.65,devicePixelRatio,Math.sqrt(1550000/(w*h)))
 r.setPixelRatio(d);r.setSize(w,h,false);dirty=true}
 resize();addEventListener('resize',resize)
 function ripple(e){call=t}
+// 手动环视以看到的这一帧为基准；景物、光影与诗句仍沿原时间轴演进。
+let heldShot=null,lastTap=null
+function holdShot(){
+ if(heldShot||!f)return
+ const eye=cam.position.clone(),aim=target.clone()
+ const delta=eye.sub(aim),distance=delta.length()
+ heldShot={aim,distance,angle:Math.atan2(delta.x,delta.z),elevation:Math.atan2(delta.y,Math.hypot(delta.x,delta.z))}
+ el('#home').dataset.held=''
+ el('#home').setAttribute('aria-label','恢复自动运镜')
+}
+function secondTap(e){
+ if(!heldShot&&!mode)return false
+ let now=performance.now(),p=lastTap
+ if(p&&now-p.at<340&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<24){choose(0);return true}
+ lastTap={x:e.clientX,y:e.clientY,at:now};return false
+}
 function camera(){
 let phone=cl((1-cam.aspect)/.55),wide=sm(4.17,8.3,t)*(1-sm(10.288,13.408,t)),house=sm(12.118,18.891,t)*(1-sm(23.11,28.57,t)),village=sm(23.152,27.574,t)*(1-sm(29.93,33.78,t)),friends=sm(30.748,33.867,t)*(1-sm(35.941,39.159,t)),porch=sm(36.518,39.698,t)*(1-sm(42.61,47.982,t))
 if(mode){wide=house=0;village=mode===1?1:0;friends=mode===2?1:0;porch=mode===3?1:0}
 let phi=.025-.371*wide+.24*house+.492*village+.09*friends+.029*porch+.279*sm(42.02,45.677,t)*(1-sm(45.677,47.94,t))*(mode?0:1)+(!manual?.063*sin(t*PI/8):0),tilt=.164+.293*wide+.01*house+.474*village-.051*friends-.063*porch,d=8.093+phone*.782
-target.set(.547,1.397,4.781)
+target.set(.547,1.397-.337*cl((1.2-cam.aspect)/.53),4.781)
 for(let [u,x,y,z,radius] of [[wide,.212,1.832,-.3,14.31+phone*3.686],[house,0,1.497,-1.482,9.398+phone*3.893],[village,.156,3.,-8.21,23.31+phone*4.09],[friends,-.617,1.036,1.252,5.1+phone*1.391],[porch,.091,1.327,-2.217,4.437+phone*.41]]){
 if(u>0){target.lerp(V(x,y,z),u);d+=(radius-d)*u}}
 phi+=yaw;tilt=cl(tilt+pitch,-.137,1.142);d*=rad
+if(heldShot){target.copy(heldShot.aim);phi=heldShot.angle+yaw;tilt=cl(heldShot.elevation+pitch,-.137,1.142);d=heldShot.distance*rad}
 cam.position.set(target.x+d*sin(phi)*cos(tilt),max(.583,target.y+d*sin(tilt)),target.z+d*cos(phi)*cos(tilt));cam.lookAt(target);cameraVersion=phi}
-function choose(k){mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=['全村','鸡犬','柴扉','归位'][mode]}
-function scrub(v){t=cl(v,0,47.984);last=performance.now();dirty=true;el('#tip').hidden=true}
+function choose(k){
+ if(heldShot){heldShot=null;delete el('#home').dataset.held;el('#home').setAttribute('aria-label','镜头归位')}
+ lastTap=null;mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=['全村','鸡犬','柴扉','归位'][mode]}
+function scrub(v){if(heldShot||mode)choose(0);t=cl(v,0,47.984);last=performance.now();dirty=true;el('#tip').hidden=true}
 function setPause(v){paused=v;let name=paused?'播放':'暂停';pauseButton.setAttribute('aria-label',name);pauseButton.title=name
 el('#pause path').setAttribute('d',paused?'M4 2L16 9 4 16Z':'M4 2h3v14H4zm7 0h3v14h-3z');last=performance.now();dirty=true}
 setPause(paused)
@@ -694,16 +716,18 @@ function pinch(){let [a,b]=touch.values();return b?Math.hypot(a.clientX-b.client
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);if(!touch.size)movement=0;touch.set(e.pointerId,e);el('#tip').hidden=true}
 can.onpointermove=e=>{let old=touch.get(e.pointerId);if(!old)return;let before=pinch();touch.set(e.pointerId,e)
 let x=e.clientX-old.clientX,y=e.clientY-old.clientY;movement+=Math.hypot(x,y)
+if(movement<6&&touch.size===1)return
+lastTap=null;holdShot()
 if(touch.size>1){rad=cl(rad*before/max(1,pinch()),.58,1.75);movement=30}
 else{yaw=cl(yaw-x*3.13/innerWidth,-2.97,2.97);pitch=cl(pitch+1.58*y/innerHeight,-.211,.787)}
 dirty=manual=true}
-can.onpointerup=e=>{if(movement<6)ripple(e);touch.delete(e.pointerId);dirty=true}
-can.onlostpointercapture=e=>touch.delete(e.pointerId)
-can.onwheel=e=>{e.preventDefault();rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);dirty=true}
+can.onpointerup=e=>{if(movement<6&&!secondTap(e))ripple(e);touch.delete(e.pointerId);dirty=true}
+can.onpointercancel=can.onlostpointercapture=e=>touch.delete(e.pointerId)
+can.onwheel=e=>{e.preventDefault();holdShot();rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);dirty=true}
 addEventListener('keydown',e=>{if(dialog.open||e.target.tagName==='BUTTON')return
 if(e.code==='Space')setPause(!paused)
 else if(e.code==='Home')choose(0)
-else if(e.key.startsWith('Arrow')){yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);dirty=manual=true}
+else if(e.key.startsWith('Arrow')){holdShot();yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);dirty=manual=true}
 else return;e.preventDefault()})
 addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='poetic-realms-visibility'){hidden=!e.data.visible;last=performance.now();dirty=true}})
 document.addEventListener('visibilitychange',()=>{last=performance.now();dirty=true})

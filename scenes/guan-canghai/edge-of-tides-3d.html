@@ -50,8 +50,11 @@ nav button{min-width:41px}#rail{min-width:30px}#tip{bottom:calc(var(--below) + 1
 @media(max-width:550px){#verse{font-size:clamp(17px,4.57vw,22px);letter-spacing:.033em}#reads b{font-size:29px;letter-spacing:.13em}#tip{bottom:calc(var(--below) + 107px)}nav button{min-width:38px}footer{gap:4px}#reads i{font-size:11px}#view{font-size:14px}}
 @media(max-width:360px){nav button{min-width:33px}#view svg{display:none}#ui>header>div{gap:8px}#verse{font-size:16px}#reads b{font-size:27px}}
 @media(max-height:490px){#verse{font-size:17px}}
+#ui>header{text-shadow:0 1px 3px #15100ddd,0 0 9px #15100d9c}
+#ui:before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--top) + 85px);background:linear-gradient(#14141c54,transparent)}
+#home[data-held] svg{display:none}#home[data-held]:after{content:"归位";font-size:13px;color:#ffe7b3;letter-spacing:.05em}
 </style></head><body>
-<canvas id="world" tabindex="0" aria-label="拖动环望，双指缩放，轻点海面唤起浪涌；左右箭头转动，上下移动视点，空格暂停。"></canvas>
+<canvas id="world" tabindex="0" aria-label="拖动后双击画面或按归位恢复自动运镜。拖动环望，双指缩放，轻点海面唤起浪涌；左右箭头转动，上下移动视点，空格暂停。"></canvas>
 <section id="ui" data-scene-ui>
 <header><button id="reads" aria-label="打开《观沧海》全诗"><span><b>观沧海</b><small>两汉 · 曹操</small></span><i>建安</i></button><div>
 <button id="view" title="切换景别"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="4"/></svg><span>远眺</span></button>
@@ -548,15 +551,43 @@ resize();addEventListener('resize',resize)
 const wRay=new T.Raycaster(),waterline=new T.Plane(normalUp.clone(),0),hitWater=V()
 function ripple(e){wRay.setFromCamera(V2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),cam);if(wRay.ray.intersectPlane(waterline,hitWater))burst.set(hitWater.x,hitWater.z,t)}
 
+// 手动环视以看到的这一帧为基准；景物、光影与诗句仍沿原时间轴演进。
+let heldShot=null,lastTap=null
+function holdShot(){
+ if(heldShot||!f)return
+ const eye=cam.position.clone(),aim=target.clone()
+ const delta=eye.sub(aim),distance=delta.length()
+ heldShot={aim,distance,angle:Math.atan2(delta.x,delta.z),elevation:Math.atan2(delta.y,Math.hypot(delta.x,delta.z))}
+ el('#home').dataset.held=''
+ el('#home').setAttribute('aria-label','恢复自动运镜')
+}
+function secondTap(e){
+ if(!heldShot&&!mode)return false
+ let now=performance.now(),p=lastTap
+ if(p&&now-p.at<340&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<24){choose(0);return true}
+ lastTap={x:e.clientX,y:e.clientY,at:now};return false
+}
 function camera(){
 let phone=cl((1-cam.aspect)/.55),wide=sm(3.411,7.531,t)*(1-sm(9.52,14.21,t)),foam=sm(12.118,15.998,t)*(1-sm(19.299,23.614,t)),stars=sm(21.152,26.447,t)*(1-sm(39.93,46.71,t))
 if(mode){wide=mode===1?1:0;foam=mode===2?1:0;stars=mode===3?1:0}
 let phi=.007+.096*wide-.111*foam-.086*stars+(!manual?.024*sin(t*PI/8):0),tilt=.119+.171*wide-.068*foam-.188*stars,d=8.246+phone*.54+6.79*wide-1.587*foam
 target.set(-.076,4.127,.115);target.lerp(V(.53,3.14,-2.347),wide);target.lerp(V(1.635,1.439,-5.386),foam);target.lerp(V(.131,4.463,-2.182),stars)
 phi+=yaw;tilt=cl(tilt+.186*sin(PI*foam)+pitch,-.627,1.122);d*=rad
-cam.position.set(target.x+d*sin(phi)*cos(tilt)+1.383*sin(PI*foam),max(1.267,target.y+d*sin(tilt)),target.z+d*cos(phi)*cos(tilt));let q=cam.position;let edge=1-sm(.875,1.256,Math.hypot((q.x+1.41)/2.91,(q.z-1.02)/2.73));q.y=max(q.y,1.267+2.47*edge);cam.lookAt(target);cameraVersion=phi}
-function choose(k){mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=['远眺','逐浪','仰望','归位'][mode]}
-function scrub(v){t=cl(v,0,47.984);last=performance.now();dirty=true;el('#tip').hidden=true}
+if(heldShot){target.copy(heldShot.aim);phi=heldShot.angle+yaw;tilt=cl(heldShot.elevation+pitch,-.627,1.122);d=heldShot.distance*rad}
+cam.position.set(target.x+d*sin(phi)*cos(tilt)+(heldShot?0:1.383*sin(PI*foam)),max(1.267,target.y+d*sin(tilt)),target.z+d*cos(phi)*cos(tilt));let q=cam.position;let edge=1-sm(.875,1.256,Math.hypot((q.x+1.41)/2.91,(q.z-1.02)/2.73));q.y=max(q.y,1.267+2.47*edge)
+if(heldShot){
+ // 环绕崖侧时让视线掠过松冠，而非穿入近处松枝。
+ const dx=q.x-target.x,dz=q.z-target.z
+ const u=cl(((-2.43-target.x)*dx+(1.22-target.z)*dz)/max(.001,dx*dx+dz*dz))
+ const offset=Math.hypot(target.x+u*dx+2.43,target.z+u*dz-1.22)
+ const lift=(1-sm(.58,2.29,offset))*sm(.13,.57,u)
+ q.y+=lift*max(0,8.87-q.y)
+}
+cam.lookAt(target);cameraVersion=phi}
+function choose(k){
+ if(heldShot){heldShot=null;delete el('#home').dataset.held;el('#home').setAttribute('aria-label','镜头归位')}
+ lastTap=null;mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=['远眺','逐浪','仰望','归位'][mode]}
+function scrub(v){if(heldShot||mode)choose(0);t=cl(v,0,47.984);last=performance.now();dirty=true;el('#tip').hidden=true}
 function setPause(v){paused=v;let name=paused?'播放':'暂停';pauseButton.setAttribute('aria-label',name);pauseButton.title=name
 el('#pause path').setAttribute('d',paused?'M4 2L16 9 4 16Z':'M4 2h3v14H4zm7 0h3v14h-3z');last=performance.now();dirty=true}
 setPause(paused)
@@ -576,16 +607,18 @@ function pinch(){let [a,b]=touch.values();return b?Math.hypot(a.clientX-b.client
 can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);if(!touch.size)movement=0;touch.set(e.pointerId,e);el('#tip').hidden=true}
 can.onpointermove=e=>{let old=touch.get(e.pointerId);if(!old)return;let before=pinch();touch.set(e.pointerId,e)
 let x=e.clientX-old.clientX,y=e.clientY-old.clientY;movement+=Math.hypot(x,y)
+if(movement<6&&touch.size===1)return
+lastTap=null;holdShot()
 if(touch.size>1){rad=cl(rad*before/max(1,pinch()),.58,1.75);movement=30}
 else{yaw=cl(yaw-x*3.13/innerWidth,-2.97,2.97);pitch=cl(pitch+1.58*y/innerHeight,-.211,.787)}
 dirty=manual=true}
-can.onpointerup=e=>{if(movement<6)ripple(e);touch.delete(e.pointerId);dirty=true}
-can.onlostpointercapture=e=>touch.delete(e.pointerId)
-can.onwheel=e=>{e.preventDefault();rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);dirty=true}
+can.onpointerup=e=>{if(movement<6&&!secondTap(e))ripple(e);touch.delete(e.pointerId);dirty=true}
+can.onpointercancel=can.onlostpointercapture=e=>touch.delete(e.pointerId)
+can.onwheel=e=>{e.preventDefault();holdShot();rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);dirty=true}
 addEventListener('keydown',e=>{if(dialog.open||e.target.tagName==='BUTTON')return
 if(e.code==='Space')setPause(!paused)
 else if(e.code==='Home')choose(0)
-else if(e.key.startsWith('Arrow')){yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);dirty=manual=true}
+else if(e.key.startsWith('Arrow')){holdShot();yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);dirty=manual=true}
 else return;e.preventDefault()})
 addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='poetic-realms-visibility'){hidden=!e.data.visible;last=performance.now();dirty=true}})
 document.addEventListener('visibilitychange',()=>{last=performance.now();dirty=true})
