@@ -2104,7 +2104,7 @@
       "hardness": "H3",
       "visualBrief": "幽谷落花、明月与惊鸟",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2132,7 +2132,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "osmanthus-and-waking-wings-3d",
+          "title": "桂落 · 3D 春涧",
+          "path": "scenes/niaomingjian/osmanthus-and-waking-wings-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "三维桂花坠水、月出山脊与惊鸟飞渡",
+            "实体溪流反射与 Web Audio 间歇鸣声"
+          ],
+          "status": "prototype",
+          "description": "循着一朵落桂入涧，月出时看栖鸟惊起，落向对岸。点花、夜、惊、鸣回看；拖动环望，轻点溪水，点扬声器听断续的合成鸣声。"
+        }
+      ]
     },
     {
       "id": "damo-guyan",
