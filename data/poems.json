@@ -82,7 +82,7 @@
       "hardness": "H2",
       "visualBrief": "春日桃树盛放、暖风与乡野",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -111,7 +111,20 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "scroll-bridal-orchard",
+          "title": "花信入门",
+          "path": "scenes/shijing-taoyao/scroll-bridal-orchard.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Canvas 2D",
+            "JS 透视投影与程序笔触"
+          ],
+          "status": "prototype",
+          "description": "镜头绕向桃树下的小径。花枝垂到门前，三重花色由白及绯，沿途一痕朱绸，借「于归」写人家将迎新妇。 拖动移景，轻点摇落桃花。意象化演绎，非地望或史实复原。"
+        }
+      ]
     },
     {
       "id": "chuci-xiangfuren",
