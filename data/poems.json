@@ -2736,7 +2736,7 @@
       "hardness": "H3",
       "visualBrief": "西湖早春水面、燕子与湖堤",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2766,7 +2766,23 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-swallow-and-the-road-3d",
+          "title": "浅草 · 3D 白沙堤",
+          "path": "scenes/qiantanghu/the-swallow-and-the-road-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（马身、辔头、马蹄、新燕、花叶建模与渲染核图）",
+            "MakeHuman hm08（CC0 头颈底模，Blender 雕刻及服装）",
+            "低云平湖、花草和柳丝的动态遮挡",
+            "燕啄春泥、浅草间的马蹄步态与骑者姿态"
+          ],
+          "status": "prototype",
+          "description": "从孤山寺和低云望到堤边。枝上黄莺争栖，新燕衔起春泥，镜头穿过乱花，跟着马蹄向柳阴里去。可拖转视角，点归位回到春行。"
+        }
+      ]
     },
     {
       "id": "mujiangyin",
