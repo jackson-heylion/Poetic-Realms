@@ -113,8 +113,21 @@
       },
       "scenes": [
         {
+          "id": "peach-courtyard-3d",
+          "title": "桃下人家 · 3D 庭院",
+          "path": "scenes/shijing-taoyao/peach-courtyard-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 透视相机与实时投影",
+            "程序化网格、关节动画与离线纹理"
+          ],
+          "status": "prototype",
+          "description": "桃枝下，木门向里开。随红衣女子走过门槛，再靠近枝头，看桃花换成累累的果实。拖动画面转身，双指捏合或滚轮推近；可切换全景、随行与桃枝，拉动细线重读花、实、叶三章。庭院、衣饰与行走情节取意于诗，不作先秦形制复原。"
+        },
+        {
           "id": "scroll-bridal-orchard",
-          "title": "一树三时",
+          "title": "一树三时 · 2D 分层影像",
           "path": "scenes/shijing-taoyao/scroll-bridal-orchard.html",
           "model": "GPT-6.3 Astra（max）",
           "tools": [
