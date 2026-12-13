@@ -52,6 +52,19 @@
       },
       "scenes": [
         {
+          "id": "against-the-reeds-3d",
+          "title": "溯洄 · 3D 蒹葭",
+          "path": "scenes/shijing-jianjia/against-the-reeds-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 屈曲浅洲、水中实景反射与晨雾",
+            "关节行走、风动芦花与坠露涟漪"
+          ],
+          "status": "prototype",
+          "description": "三章，三回溯水。先隔白霜看水中央，随一枚白露坠进水里，再绕过弯道寻到洲边。芦花在眼前摇晃，对岸的人转身，水仍隔在中间。点霜、湄、沚或拖动细线选章，拖动画面环望，双指或滚轮推近，轻触水面起涟漪。人影、衣饰与地望为诗意演绎。"
+        },
+        {
           "id": "reeds-and-white-frost",
           "title": "蒹葭苍苍 · 白露为霜",
           "path": "scenes/shijing-jianjia/reeds-and-white-frost.html",
