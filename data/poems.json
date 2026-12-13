@@ -219,7 +219,7 @@
       "hardness": "H3",
       "visualBrief": "夏日荷塘、莲叶漂浮与采莲小舟",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -244,7 +244,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "lotus-compass",
+          "title": "鱼戏四方",
+          "path": "scenes/jiangnan-cailian/lotus-compass.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "OpenAI Image Generation",
+            "Canvas 2D",
+            "JS 鱼群运动与水纹折射"
+          ],
+          "status": "prototype",
+          "description": "从采莲船上方俯看，红鱼游进一片带露的荷叶下。诗念到哪一方，鱼群便从那一方探出。点东、西、南、北换句，按住水面引鱼，回舟可重看采莲。原创分层影像，非汉代舟具与服饰复原。"
+        }
+      ]
     },
     {
       "id": "guan-canghai",
