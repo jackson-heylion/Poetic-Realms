@@ -3730,7 +3730,7 @@
       "hardness": "H3",
       "visualBrief": "宫院秋夜、烛光与萤火",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3758,7 +3758,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "firefly-river-3d",
+          "title": "一萤天河 · 3D 秋夕",
+          "path": "scenes/qiuxi/firefly-river-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（盘龙烛台、蜡泪、丝罗团扇与萤虫）",
+            "MakeHuman hm08 面部及形变（CC0）、多关节持扇、飞翼、烛光与星河"
+          ],
+          "status": "prototype",
+          "description": "画屏映烛，轻扇扑空，流萤从冷石阶飞回扇沿。循着斜卧人的视线，望见天河两侧的牵牛与织女。轻点可引动萤群。"
+        }
+      ]
     },
     {
       "id": "yeyu-jibei",
