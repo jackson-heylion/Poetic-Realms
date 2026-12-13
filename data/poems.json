@@ -2406,7 +2406,7 @@
       "hardness": "H2",
       "visualBrief": "春晨庭院、花瓣与鸟鸣",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2434,7 +2434,22 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "after-the-night-rain-3d",
+          "title": "醒来 · 3D 春晓",
+          "path": "scenes/chunxiao/after-the-night-rain-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（海棠花瓣、花蕊、绿叶与承雨铜盆，Cycles 核图）",
+            "卷帘透晓、夜雨回想和花瓣飘落",
+            "鸣鸟关节与可选的双声部合成鸟鸣"
+          ],
+          "status": "prototype",
+          "description": "卷帘望枝头，回想一夜风雨，再看水边落英。拖转视角、点四景回看，轻触摇枝，可开鸟鸣。"
+        }
+      ]
     },
     {
       "id": "jiandejiang",
