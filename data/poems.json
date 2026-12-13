@@ -1053,7 +1053,7 @@
       "hardness": "H4",
       "visualBrief": "荆门江面从峡谷转入无垠平野",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1083,7 +1083,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "where-the-gorges-end-3d",
+          "title": "水送行舟 · 3D 荆门",
+          "path": "scenes/dujingmen/where-the-gorges-end-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 峡岸、沙洲与江面倒影",
+            "行舟、月轮与云气楼台"
+          ],
+          "status": "prototype",
+          "description": "舟穿出两峰，平野在身侧展开。江面盛住一轮月，云层结出重楼，故乡的水仍在送行。点渡、野、镜、送切换，拖动环望，双指或滚轮缩放，轻触水面起涟漪。山口、行船与月夜为诗意演绎。"
+        }
+      ]
     },
     {
       "id": "emeishan-yue",
