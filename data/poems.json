@@ -3966,7 +3966,7 @@
       "hardness": "H4",
       "visualBrief": "青海苍云雪峰、边关孤城",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3994,7 +3994,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-thread-in-the-gold-3d",
+          "title": "风穿旧甲 · 3D 从军行",
+          "path": "scenes/congjunxing/the-thread-in-the-gold-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（冰蚀山脊、夯土角楼、旧甲与破损织带）",
+            "MakeHuman hm08 面颈（CC0）、关节步态、移动云影与湖面反照"
+          ],
+          "status": "prototype",
+          "description": "积云的影子从青海湖面一路移上雪峰，风卷起甲叶断处的一绺红线。行人看了一眼城，转身向暮色深处走去。轻点可催起风中的黄沙。"
+        }
+      ]
     },
     {
       "id": "guanque",
