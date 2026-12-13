@@ -1925,7 +1925,7 @@
       "hardness": "H3",
       "visualBrief": "雨后秋山、竹林清泉与薄雾",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1955,7 +1955,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "after-rain-in-the-pines-3d",
+          "title": "雨歇 · 3D 秋山",
+          "path": "scenes/shanju-qiuyu/after-rain-in-the-pines-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 松间月色、石上溪流与晚秋水光",
+            "竹动浣归、荷叶避舟与雨后松风"
+          ],
+          "status": "prototype",
+          "description": "雨停在松枝上，月光落到石间。先见竹动，才看见抱着洗衣篮回来的浣女；荷叶让开，一叶渔舟顺流而下。点雨、泉、竹、秋回看，拖动环望，轻点水面，点扬声器听合成的泉声与竹响。"
+        }
+      ]
     },
     {
       "id": "luzhai",
