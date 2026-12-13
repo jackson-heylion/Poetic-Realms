@@ -4204,7 +4204,7 @@
       "hardness": "H4",
       "visualBrief": "塞北营地、积雪树冠与风雪",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4239,7 +4239,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "where-the-tracks-remain-3d",
+          "title": "雪上马行 · 3D 白雪歌送武判官归京",
+          "path": "scenes/baixuege/where-the-tracks-remain-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（天山连岭、枣红马与蹄铁、梨雪和漆铜酒具）",
+            "真实蹄点与雪痕、冻旗和雪阵、帐内珠帘与天光；MakeHuman hm08 面颈（CC0）"
+          ],
+          "status": "prototype",
+          "description": "忽然一树梨花，原来都是雪。帘内酒温，门上旗冻。送到山口，人马隐没之后，最后一行马蹄印还压在雪里。轻触可起一阵北风。"
+        }
+      ]
     },
     {
       "id": "biedongda",
