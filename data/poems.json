@@ -4803,6 +4803,19 @@
       },
       "scenes": [
         {
+          "id": "a-cup-of-white-rain-3d",
+          "title": "一杯白雨 · 3D 望湖楼醉书",
+          "path": "scenes/wanghulou/a-cup-of-white-rain-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（船壳木肋、青釉杯、酒注、滴水瓦和重岭）",
+            "杯中倒影与湖面动态映照、雨珠撞杯、风吹雨走和楼前开霁"
+          ],
+          "status": "prototype",
+          "description": "先看杯里墨云，再看雨点撞出一圈白珠。风从湖面卷过，船偏转、帆影去，望湖楼下只剩半天半水。可拖动看船舷内外，轻触添波。"
+        },
+        {
           "id": "ink-clouds-white-rain",
           "title": "墨云白雨 · 望湖楼",
           "path": "scenes/wanghulou/ink-clouds-white-rain.html",
