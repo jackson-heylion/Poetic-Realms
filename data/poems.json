@@ -751,6 +751,19 @@
       },
       "scenes": [
         {
+          "id": "pavilion-at-dusk-3d",
+          "title": "江流席散 · 3D 滕王阁",
+          "path": "scenes/tengwangge/pavilion-at-dusk-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 秋水倒影、晚霞转星夜",
+            "三层木阁、孤鹜展翅、过帆、散席留墨"
+          ],
+          "status": "prototype",
+          "description": "沿江望阁，越过朱栏，向舸舰之间俯望。孤鹜掠过一线霞光，镜头随它飞向水天相接处。席散灯明，回到空阁与流江。点阁、江、鹜、流或拖动时间线切换，拖动环望、双指缩放、触水生波。游览摘句，读序收录馆藏原文与篇末诗。阁楼与城郭为艺术演绎。"
+        },
+        {
           "id": "sunset-lone-duck",
           "title": "落霞孤鹜 · 秋水长天",
           "path": "scenes/tengwangge/sunset-lone-duck.html",
