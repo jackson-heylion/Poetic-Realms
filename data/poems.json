@@ -3348,7 +3348,7 @@
       "hardness": "H3",
       "visualBrief": "姑苏夜泊、桥影、渔火与寒霜",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3376,7 +3376,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-bell-across-water-3d",
+          "title": "一声过水 · 3D 寒山客夜",
+          "path": "scenes/fengqiao/the-bell-across-water-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（铸钟、悬槌与木构细部，船、石桥与乌鸦）",
+            "实时水面反射、翼关节、悬槌摆动与钟音合成"
+          ],
+          "status": "prototype",
+          "description": "月没桥畔，渔火在船篷摇曳。沿着水面望见寒山寺，夜半木槌撞钟，余响随镜头越过枫桥，回到未眠的客船。默认静音，可手动听钟、拖转或逐章回看。"
+        }
+      ]
     },
     {
       "id": "yugezi",
