@@ -3052,7 +3052,7 @@
       "hardness": "H3",
       "visualBrief": "江上晨雾消散、渔船与翠山",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3081,7 +3081,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "dawn-in-the-oarlock-3d",
+          "title": "欸乃 · 3D 湘晓",
+          "path": "scenes/yuweng/dawn-in-the-oarlock-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（弧篷、竹灶、木舟和汲水长柄瓢建模及渲染核图；人物采用 MakeHuman hm08 CC0 基础网格）",
+            "实时晨光与江面镜像、关节驱动汲水和摇橹、立体浮岚"
+          ],
+          "status": "prototype",
+          "description": "西岩下，楚竹添火，渔翁探身汲水。朝阳初露，一时间找不见人；直到木橹划入清湘，潮湿的山色沿江面渐次铺开。可拖转定镜、归位和逐景回看。"
+        }
+      ]
     },
     {
       "id": "wangdongting",
