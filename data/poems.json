@@ -3789,7 +3789,7 @@
       "hardness": "H3",
       "visualBrief": "巴山雨夜、秋池涨水与窗灯",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3817,7 +3817,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-west-window-3d",
+          "title": "两度巴山 · 3D 西窗寄雨",
+          "path": "scenes/yeyu-jibei/the-west-window-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（荷叶烛盏、烛剪、笔与墨砚）",
+            "MakeHuman hm08 面部及形变（CC0）、双人关节与袖衫、雨池水面、剪芯回环"
+          ],
+          "status": "prototype",
+          "description": "两扇窗共用一根烛芯串起两段时间。墨停在信纸，秋池漫过石阶；等到西窗共剪烛花，桌上的墨还没干。轻点可催动檐雨。"
+        }
+      ]
     },
     {
       "id": "leyouyuan",
