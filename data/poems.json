@@ -4923,7 +4923,7 @@
       "hardness": "H3",
       "visualBrief": "林间行路、骤雨打叶与风停云散",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4960,7 +4960,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "one-step-at-a-time-3d",
+          "title": "雨里徐行 · 3D 定风波",
+          "path": "scenes/dingfengbo/one-step-at-a-time-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（带节竹杖、编绳芒鞋、蓑衣和竹叶）",
+            "足底和杖尖交替支撑，雨打竹叶、回身与收光；MakeHuman hm08 面颈（CC0）"
+          ],
+          "status": "prototype",
+          "description": "一滴雨压弯竹叶。再一滴落在芒鞋边。手杖踏进水洼，先是雨密，后是斜阳，他回头看了一眼，还走原来的步子。可拖动跟看，轻触林中添风。"
+        }
+      ]
     },
     {
       "id": "shuidiaogetou",
