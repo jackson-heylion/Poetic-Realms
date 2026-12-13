@@ -3112,7 +3112,7 @@
       "hardness": "H3",
       "visualBrief": "秋月静湖、水镜微波与远山",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3140,7 +3140,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "isle-on-silver-3d",
+          "title": "青螺 · 3D 月下洞庭",
+          "path": "scenes/wangdongting/isle-on-silver-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（螺塔壳肋与壳口、银盘回纹、君山湖岸建模及渲染核图）",
+            "月面着色与湖面镜像、风平水纹与落叶漂流、真实尺度对景推镜"
+          ],
+          "status": "prototype",
+          "description": "一叶入潭，月亮在微波里轻轻散开。远处的君山落到近处一只银盘上，一青螺收尽秋湖。可转看壳纹和岛岸，点归位回到原镜。"
+        }
+      ]
     },
     {
       "id": "zhuzhici",
