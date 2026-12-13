@@ -3437,6 +3437,19 @@
       },
       "scenes": [
         {
+          "id": "slanting-rain-3d",
+          "title": "笠边雨 · 3D 西塞春汛",
+          "path": "scenes/yugezi/slanting-rain-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（白鹭与飞羽、斑鳜、青篛笠、蓑衣和木舟，面颈采用 CC0 MakeHuman hm08）",
+            "动态水上水下实景、关节与衣料、落花斜雨和波纹"
+          ],
+          "status": "prototype",
+          "description": "白鹭掠过桃树，镜头没入春江，沿一尾鳜鱼的斑纹游向停舟。渔人压低篛笠，雨点一圈圈打开。可旋转、切到水下或笠边，逐句回看。"
+        },
+        {
           "id": "peach-river-egrets",
           "title": "西塞春江 · 桃花流水",
           "path": "scenes/yugezi/peach-river-egrets.html",
