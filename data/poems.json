@@ -5280,6 +5280,19 @@
       },
       "scenes": [
         {
+          "id": "the-embers-and-the-road-3d",
+          "title": "灯下白头 · 3D 破阵子",
+          "path": "scenes/pozhenzi/the-embers-and-the-road-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（青釉灯、炙盘、漆木瑟、马匹与覆帐）",
+            "灯焰、弦丝、风旗及马蹄扬尘；人物面部基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "灯焰里的秋色，铺开作一片营火。循席上的丝弦听见蹄声，目送一骑踏遍秋原，再回案前看一看未封的信。可转视角，轻触风过。"
+        },
+        {
           "id": "lamp-and-dream",
           "title": "挑灯入梦 · 连营秋夜",
           "path": "scenes/pozhenzi/lamp-and-dream.html",
