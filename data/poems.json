@@ -4396,7 +4396,7 @@
       "hardness": "H2",
       "visualBrief": "中秋庭院、桂花与白月光",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4424,7 +4424,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "each-courtyard-3d",
+          "title": "一月千庭 · 3D 十五夜望月寄杜郎中",
+          "path": "scenes/shiwuyewangyue/each-courtyard-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（桂花四瓣与叶脉、栖鸦、盏托及雕花窗）",
+            "月下投影、露珠折光、茶汤月影；MakeHuman hm08 面颈（CC0）"
+          ],
+          "status": "prototype",
+          "description": "树影在石地上移，桂花缀露。墙内墙外共一轮明月，连案头茶盏里也落了一轮。轻触摇一缕风。"
+        }
+      ]
     },
     {
       "id": "zaochun",
