@@ -2621,6 +2621,21 @@
       },
       "scenes": [
         {
+          "id": "a-ferry-wanted-3d",
+          "title": "欲济 · 3D 洞庭",
+          "path": "scenes/dongtinghu/a-ferry-wanted-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（银鳊、斗笠、岸石与衣冠，Cycles 核图）",
+            "MakeHuman hm08（CC0 人体网格）",
+            "湖天镜像、水面置换、风浪沿石墙溅起",
+            "衣袖骨骼、钓竿随腕下沉与鱼身摆尾"
+          ],
+          "status": "prototype",
+          "description": "湖水由平转急，访客来到没有船的埠头。坐看垂钓，斗笠下鱼竿微颤，一尾银鱼跃出又没入水中。点四景回看、拖转视角。"
+        },
+        {
           "id": "clouds-over-dongting",
           "title": "云梦蒸波",
           "path": "scenes/dongtinghu/clouds-over-dongting.html",
