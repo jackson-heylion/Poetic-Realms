@@ -2694,6 +2694,20 @@
       },
       "scenes": [
         {
+          "id": "the-remembered-petal-3d",
+          "title": "随花渡 · 3D 忆江南",
+          "path": "scenes/yijiangnan/the-remembered-petal-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（拱券、望柱、瓣叶和花蕊，Cycles 核图）",
+            "拱桥圆影与春江倒映、船埠民居",
+            "花叶脉络、蕊丝、红瓣从枝头落到水中漂流"
+          ],
+          "status": "prototype",
+          "description": "从桥下的旧晨光追到一枝火红的江花，随一片落瓣漂过春水，回头才看见同一座桥。拖转环望，可点归位继续运镜。"
+        },
+        {
           "id": "river-of-dawn",
           "title": "春江初日 · 江花胜火",
           "path": "scenes/yijiangnan/river-of-dawn.html",
