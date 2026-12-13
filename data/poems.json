@@ -2163,7 +2163,7 @@
       "hardness": "H3",
       "visualBrief": "落日大漠、孤烟直上、远河蜿蜒",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2193,7 +2193,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "single-cart-at-sunset-3d",
+          "title": "孤烟 · 3D 塞上",
+          "path": "scenes/damo-guyan/single-cart-at-sunset-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "关道车马、征蓬翻飞与过雁掠空",
+            "暮色河谷、孤烟与日光水面反射"
+          ],
+          "status": "prototype",
+          "description": "乘车穿过河西荒漠，看征蓬与雁阵掠过沙丘，随长河上的落日抵达萧关。拖转观察车马，点车、蓬、烟、关回看，轻触河面泛起涟漪。"
+        }
+      ]
     },
     {
       "id": "zhongnanshan",
