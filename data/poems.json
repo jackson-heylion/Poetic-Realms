@@ -314,7 +314,7 @@
       "hardness": "H4",
       "visualBrief": "礁岩高处的浩荡沧海、浪涌与海风",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -347,7 +347,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "edge-of-tides-3d",
+          "title": "碣石风起 · 3D 沧海",
+          "path": "scenes/guan-canghai/edge-of-tides-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 多向涌浪、逐波泡沫和实时反射",
+            "程序化岩岛与植被、动态披风、天体轨迹与星群"
+          ],
+          "status": "prototype",
+          "description": "风穿过松针，从观海人背后吹开披风。循着浪头落到礁石旁，再看日沉月升，星汉接海。拖动环望，轻点海面唤起涌浪，双指或滚轮推近；可拖细线或点石、浪、月、星选段。无名人物、崖岸与天象转场为艺术演绎，不作历史地理复原。"
+        }
+      ]
     },
     {
       "id": "guiyuan-tianju",
