@@ -4337,7 +4337,7 @@
       "hardness": "H3",
       "visualBrief": "幽草溪涧与春潮渡口",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4365,7 +4365,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-ferrys-hinge-3d",
+          "title": "雨急舟横 · 3D 滁州西涧",
+          "path": "scenes/chuzhouxijian/the-ferrys-hinge-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（扁舟舷板与舱架、黄鹂羽翼、临水幽草）",
+            "潮高变位和受力缆绳、实时倒影、张喙与可选啼声"
+          ],
+          "status": "prototype",
+          "description": "一片草叶，一只黄鹂，顺着雨点追到渡头。春水推着空舟打横，系住船头的绳仍扣在原处。点按水面可起涟漪。"
+        }
+      ]
     },
     {
       "id": "shiwuyewangyue",
