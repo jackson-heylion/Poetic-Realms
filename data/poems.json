@@ -805,7 +805,7 @@
       "hardness": "H4",
       "visualBrief": "香炉峰日照、紫色山岚与飞流瀑布",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -833,7 +833,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "silver-fall-3d",
+          "title": "九天银瀑 · 3D 庐山",
+          "path": "scenes/wanglushan/silver-fall-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 岩壁地貌、云岚与潭中倒影",
+            "体积水束、飞沫、松林与星流"
+          ],
+          "status": "prototype",
+          "description": "山岚从香炉峰侧升起，一条白练悬在日照的岩壁前。镜头掠过瀑顶，随飞流落到潭心，抬头时星光从九天接入水中。点烟、遥、飞、河换景，拖动环望，双指或滚轮缩放，轻触潭水起涟漪。山形、水量与星夜为诗意演绎。"
+        }
+      ]
     },
     {
       "id": "baidicheng",
