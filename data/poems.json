@@ -3230,7 +3230,7 @@
       "hardness": "H3",
       "visualBrief": "南京旧巷、朱雀桥、野草与斜阳",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3258,7 +3258,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-swallow-returns-3d",
+          "title": "燕归谁家 · 3D 乌衣巷",
+          "path": "scenes/wuyixiang/the-swallow-returns-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（雕花石拱桥、燕身与翼羽、檐下泥巢和雏鸟）",
+            "实景透视追燕、逐羽收翅、暮照与沿河倒影"
+          ],
+          "status": "prototype",
+          "description": "从朱雀桥边一簇野花，到寻常人家屋檐下的一粒泥。循燕子飞过深门，趁斜阳还在看幼鸟抬头。可拖动停镜。"
+        }
+      ]
     },
     {
       "id": "langtaosha",
