@@ -994,7 +994,7 @@
       "hardness": "H2",
       "visualBrief": "静坐山岭、鸟群散去与孤云飘行",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1022,7 +1022,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "face-to-face-with-the-mountain-3d",
+          "title": "相看不厌 · 3D 敬亭山",
+          "path": "scenes/jingtingshan/face-to-face-with-the-mountain-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 山体、光影与体积浮云",
+            "分节飞鸟、人物视线与风中枫叶"
+          ],
+          "status": "prototype",
+          "description": "群鸟分批飞离，一朵孤云掠过山脊。退到树下，看人不再追云转头，只与山相看。点鸟、云、望、山换景；拖动环望，双指或滚轮缩放，轻触起一阵风。山形和人物为诗意演绎。"
+        }
+      ]
     },
     {
       "id": "dujingmen",
