@@ -1640,6 +1640,19 @@
       },
       "scenes": [
         {
+          "id": "a-cup-left-untouched-3d",
+          "title": "一杯未饮 · 3D 秋台",
+          "path": "scenes/denggao/a-cup-left-untouched-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 逆风回鸟、峡江与翻动的落叶",
+            "持杖登高、伸手停杯与叶落酒面"
+          ],
+          "status": "prototype",
+          "description": "鸟向风里折回，江水却不回头。一人拄杖登台，举起酒杯，又把它放下。最后一片叶子落进酒中。点渚、叶、客、杯回看，拖动转视角，双指或滚轮推近，点江面生纹。"
+        },
+        {
           "id": "endless-river",
           "title": "无边落木 · 不尽长江",
           "path": "scenes/denggao/endless-river.html",
