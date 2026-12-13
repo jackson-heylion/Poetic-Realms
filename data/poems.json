@@ -5056,7 +5056,7 @@
       "hardness": "H3",
       "visualBrief": "青溪山路、松林沙径",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5087,7 +5087,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "against-the-grain-3d",
+          "title": "溪水向西 · 3D 浣溪沙",
+          "path": "scenes/huanxisha-qingquansi/against-the-grain-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（兰芽、松簇、子规及石阶）",
+            "西向流场、雨圈与手指放叶；长者面颈采用 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "雨里，一株兰芽探进溪中。穿过松林，看见寺门，才知道溪水竟向落日流去。长者把一片绿叶轻轻放在水上。拖动环望，轻触添雨。"
+        }
+      ]
     },
     {
       "id": "xijiangyue",
