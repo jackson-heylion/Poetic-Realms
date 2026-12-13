@@ -1483,7 +1483,7 @@
       "hardness": "H2",
       "visualBrief": "春日山河、花草与徐徐暖风",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1511,7 +1511,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "warm-sand-and-clay-3d",
+          "title": "燕衔春泥 · 3D 沙洲",
+          "path": "scenes/jueju-chiri/warm-sand-and-clay-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 沙洲地形、花丛与水波反射",
+            "衔泥燕、双栖鸳鸯与触摸惊醒"
+          ],
+          "status": "prototype",
+          "description": "从暖阳下的江湾俯入花丛，跟燕子衔走湿泥，停在一对睡去的鸳鸯身旁。点日、花、燕、眠选景，拖动环望，双指或滚轮缩放；末景轻点水面，雄鸟会抬头。"
+        }
+      ]
     },
     {
       "id": "chunyu",
