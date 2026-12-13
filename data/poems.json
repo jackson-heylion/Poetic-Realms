@@ -1187,6 +1187,19 @@
       },
       "scenes": [
         {
+          "id": "fingers-to-the-stars-3d",
+          "title": "塔檐低语 · 3D 星宿",
+          "path": "scenes/ye-su-shansi/fingers-to-the-stars-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 山巅重檐与流云",
+            "栏边伸手摘星、收指噤声、檐铃与星轨"
+          ],
+          "status": "prototype",
+          "description": "从山崖仰望层檐，到栏边看星光落上指尖。旅人收手噤声，风动檐铃，寺楼重回云海。点楼、星、语、天转场，拖动环望或双指缩放，轻触夜空划出流星。题名与通行署名存疑，寺楼和星空为艺术演绎。"
+        },
+        {
           "id": "star-reaching-tower",
           "title": "危楼摘星 · 云海夜临",
           "path": "scenes/ye-su-shansi/star-reaching-tower.html",
