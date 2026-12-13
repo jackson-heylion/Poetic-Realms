@@ -2045,7 +2045,7 @@
       "hardness": "H2",
       "visualBrief": "幽篁深处琴声、清月与竹影",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2073,7 +2073,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "qin-in-the-bamboo-3d",
+          "title": "幽篁 · 3D 琴夜",
+          "path": "scenes/zhuliguan/qin-in-the-bamboo-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "三维竹径、七弦琴与双臂指尖联动",
+            "Web Audio · 拨弦余韵和长啸音色合成"
+          ],
+          "status": "prototype",
+          "description": "七弦轻颤，弹者抬头长啸。镜头退入竹深处，再从竹隙看清月照到肩上。点坐、琴、林、月跳转，拖动环望，轻触引风，点扬声器听原创合成琴声。"
+        }
+      ]
     },
     {
       "id": "niaomingjian",
