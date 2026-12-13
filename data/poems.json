@@ -4455,7 +4455,7 @@
       "hardness": "H2",
       "visualBrief": "细雨长安街、浅草初萌",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4483,7 +4483,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "when-green-disappears-3d",
+          "title": "若有若无 · 3D 早春",
+          "path": "scenes/zaochun/when-green-disappears-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（莲纹瓦当、油纸伞、春芽与带露土垄）",
+            "斜视草色融合、实景雨痕和伞面雨滴；MakeHuman hm08 面颈（CC0）"
+          ],
+          "status": "prototype",
+          "description": "从檐下细雨看向城门，沿路走近那一线淡绿。前后两个角度看的是同一丛草，密度和颜色没有换过。轻触可起一阵风。"
+        }
+      ]
     },
     {
       "id": "wannchun",
