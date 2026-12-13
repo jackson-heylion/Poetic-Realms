@@ -272,8 +272,21 @@
       },
       "scenes": [
         {
+          "id": "carp-beneath-lotus-3d",
+          "title": "莲间有鱼 · 3D 荷塘",
+          "path": "scenes/jiangnan-cailian/carp-beneath-lotus-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 透视相机与多通道水面反射折射",
+            "程序化荷叶与花瓣、水下鱼群变形、人物关节动画"
+          ],
+          "status": "prototype",
+          "description": "采莲人探身取莲。循红顶白鱼穿过荷茎，看它在东、西、南、北四方游转。拖动切换角度，点水起涟漪，双指或滚轮推近；可切俯瞰、贴水与采莲。归位后上北下南、右东左西，四个方位键可直接跳到对应诗句。鱼色、舟与人物取意于诗，非汉代形制复原。"
+        },
+        {
           "id": "lotus-compass",
-          "title": "鱼戏四方",
+          "title": "鱼戏四方 · 2D 分层影像",
           "path": "scenes/jiangnan-cailian/lotus-compass.html",
           "model": "GPT-6.3 Astra（max）",
           "tools": [
