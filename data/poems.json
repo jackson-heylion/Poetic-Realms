@@ -4670,6 +4670,19 @@
       },
       "scenes": [
         {
+          "id": "the-shelter-in-the-fold-3d",
+          "title": "还在山中 · 3D 题西林壁",
+          "path": "scenes/tixilinbi/the-shelter-in-the-fold-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（褶皱石壁、溶蚀山脊、亭檐和石质须弥座）",
+            "山脊绕视、石壁与树木遮挡、云团穿谷和檐下风铃"
+          ],
+          "status": "prototype",
+          "description": "从岭上那一点朱色辨认方向。侧看便是壁立的高峰，过了云，来到石亭下，才发觉看山的人也在山中。轻触可以催动檐铃。庐山为诗意化造景，非实地复原。"
+        },
+        {
           "id": "ridges-and-peaks",
           "title": "横看成岭 · 侧看成峰",
           "path": "scenes/tixilinbi/ridges-and-peaks.html",
