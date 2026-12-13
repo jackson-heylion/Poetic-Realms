@@ -1683,7 +1683,7 @@
       "hardness": "H4",
       "visualBrief": "泰山高处云海与起伏群峰",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -1713,7 +1713,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "above-the-cloudbreak-3d",
+          "title": "将凌绝顶 · 3D 岱宗",
+          "path": "scenes/wangyue/above-the-cloudbreak-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 多尺度山体、山脊受光与阴影",
+            "体积云流、归鸟收翼与绝顶俯瞰"
+          ],
+          "status": "prototype",
+          "description": "起初仰头，山不见顶。晨光沿山脊分开，眼睛追着归鸟穿过云，重回石松旁。最后再向上，从想象中的绝顶俯看群山。点青、晓、归、巅回看，拖动转视角，双指推近，轻点拨云。"
+        }
+      ]
     },
     {
       "id": "jiangpan-xunhua",
