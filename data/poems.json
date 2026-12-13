@@ -650,7 +650,7 @@
       "hardness": "H2",
       "visualBrief": "春塘新草、柳枝与鸟语",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -684,7 +684,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "spring-behind-the-curtain-3d",
+          "title": "褰帘见春 · 3D 池上楼",
+          "path": "scenes/deng-chishanglou/spring-behind-the-curtain-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 池面反射、涟漪、帘内外光照",
+            "卷帘牵绳、举首、春草展叶、柳梢换鸟"
+          ],
+          "status": "prototype",
+          "description": "卧病的人背着窗光，握绳抬帘；池塘边新草展开，柳枝上一只旧鸟飞去，另一只金羽鸟收翅落下来。能拖动环望、触水生波、双指或滚轮推近，点卧、帘、草、柳或拖细线换段。病榻、池楼与人物为诗意演绎。"
+        }
+      ]
     },
     {
       "id": "tengwangge",
