@@ -935,7 +935,7 @@
       "hardness": "H3",
       "visualBrief": "远帆驶入长江天际、送别楼台",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -963,7 +963,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "beyond-the-last-sail-3d",
+          "title": "帆尽天流 · 3D 黄鹤楼",
+          "path": "scenes/huanghelou-songbie/beyond-the-last-sail-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 黄瓦江楼、花树与水面倒影",
+            "升帆行舟、关节人物与船影透视"
+          ],
+          "status": "prototype",
+          "description": "江楼下相揖，一人留岸，另一人升帆远行。看着孤帆缩入江天，直到江面只剩水波。点楼、花、帆、江回看，拖动环望，双指或滚轮缩放，轻触水面生波。江楼形制、航线及人物动作均为诗意演绎。"
+        }
+      ]
     },
     {
       "id": "jingtingshan",
