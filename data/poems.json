@@ -4084,7 +4084,7 @@
       "hardness": "H3",
       "visualBrief": "高山孤城、河谷与云天",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4112,7 +4112,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "reed-on-the-pass-3d",
+          "title": "关头一曲 · 3D 凉州词",
+          "path": "scenes/liangzhouci/reed-on-the-pass-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（并管羌笛、风蚀崖壁与关城）",
+            "MakeHuman hm08 面颈（CC0）、双臂关节与六指按孔，原创合成短笛乐句（默认静音）"
+          ],
+          "status": "prototype",
+          "description": "黄河从白云深处来。攀至壁顶孤城，笛声停在吹笛人的指缝里，只有一绺青穗还在摇。轻触可起风，点扬声器听一段为此景写的短曲。"
+        }
+      ]
     },
     {
       "id": "huanghelou",
