@@ -3011,6 +3011,19 @@
       },
       "scenes": [
         {
+          "id": "one-line-in-snow-3d",
+          "title": "一线 · 3D 寒江",
+          "path": "scenes/jiangxue/one-line-in-snow-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（蓑衣、积雪斗笠、板舟建模及渲染核图；人物采用 MakeHuman hm08 CC0 基础网格）",
+            "动态水面与镜像、骨骼动作驱动抬竿、飞雪与呼气"
+          ],
+          "status": "prototype",
+          "description": "从无人的雪径看向寒江，一只小舟缓缓露出。斗笠上已有一层薄雪，老翁呼出白气，提竿、停住、再轻轻放低。可转视角、归位、点四景回看。"
+        },
+        {
           "id": "snow-mountains",
           "title": "千山飞绝 · 寒江独钓",
           "path": "scenes/jiangxue/snow-mountains.html",
