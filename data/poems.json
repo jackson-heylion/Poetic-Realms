@@ -1986,7 +1986,7 @@
       "hardness": "H3",
       "visualBrief": "深林幽暗与返景斜光",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2014,7 +2014,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "sun-through-moss-3d",
+          "title": "返照 · 3D 鹿柴",
+          "path": "scenes/luzhai/sun-through-moss-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "三维曲枝、风叶、苔丛与露水",
+            "WebGL · 林隙斜光，Web Audio · 无词呼声与回声"
+          ],
+          "status": "prototype",
+          "description": "眼前无人，听得一声应答。林隙逐渐漏下夕光，照亮石上的青苔。点空、响、光、苔回看，拖动环山，轻点林间唤起一阵风。点扬声器听合成的无词回响。"
+        }
+      ]
     },
     {
       "id": "zhuliguan",
