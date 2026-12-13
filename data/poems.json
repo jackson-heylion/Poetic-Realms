@@ -594,7 +594,7 @@
       "hardness": "H3",
       "visualBrief": "山间炊烟、竹影穿光与飞鸟",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -619,7 +619,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "cloud-between-the-eaves-3d",
+          "title": "窗间云 · 3D 山居",
+          "path": "scenes/shanzhong-zashi/cloud-between-the-eaves-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 三维云体逐光线积分与晚照",
+            "通窗木构、活动竹节、飞鸟收翅落瓦"
+          ],
+          "status": "prototype",
+          "description": "先望见远山升起的烟，再透过竹隙寻日。鸟收了翅，云从山屋的后窗滑进来，穿过前窗，擦着檐角散开。拖动侧看云穿窗，轻点摇竹，双指或滚轮推近；点烟、竹、檐、云或拖细线换段。山居的形制与云行路线为艺术演绎。"
+        }
+      ]
     },
     {
       "id": "deng-chishanglou",
