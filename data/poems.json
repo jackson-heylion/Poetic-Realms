@@ -3612,7 +3612,7 @@
       "hardness": "H4",
       "visualBrief": "江南水村、寺塔烟雨和酒旗",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3640,7 +3640,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-last-tower-3d",
+          "title": "雨里数塔 · 3D 水村春深",
+          "path": "scenes/jiangnanchun/the-last-tower-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（黑枕黄鹂、喙与飞羽、飞檐瓦垄和檐铃）",
+            "带风约束的酒旗网格、八角塔、雨雾渐深与镜面水波"
+          ],
+          "status": "prototype",
+          "description": "黄鹂在花枝上开嗓，循风穿过酒旗，水巷尽头才露出一座又一座寺塔。雨从远山过来，倒影和楼群渐次隐入水雾。可转身看同一河湾，也可点水拨开雨纹。"
+        }
+      ]
     },
     {
       "id": "boqinhuai",
