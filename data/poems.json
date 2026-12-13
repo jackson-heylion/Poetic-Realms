@@ -3568,6 +3568,19 @@
       },
       "scenes": [
         {
+          "id": "the-wheel-stills-3d",
+          "title": "轮停叶未停 · 3D 寒山道",
+          "path": "scenes/shanxing/the-wheel-stills-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（挽马、分束鬃毛、霜枫叶片与脉络，旅人面颈采用 CC0 MakeHuman hm08）",
+            "马步关节、车轮滚动、山路斜坡、移动云霭与落叶"
+          ],
+          "status": "prototype",
+          "description": "山道斜上，几户人家从云里露面。道旁，挽马停步，旅人抬头，枫叶翻过车盖，在夕照里一闪。可拖转环看半山云居、随车或近看霜叶。"
+        },
+        {
           "id": "frost-maple-halt",
           "title": "霜林停车 · 半山晚照",
           "path": "scenes/shanxing/frost-maple-halt.html",
