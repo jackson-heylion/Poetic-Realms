@@ -32,6 +32,8 @@ nav button[aria-current=true]:after{position:absolute;content:"";width:5px;heigh
 #rail{height:44px;flex:1;display:flex;align-items:center;position:relative;cursor:pointer;pointer-events:auto;touch-action:none}
 #rail:before,#rail b{position:absolute;content:"";width:100%;height:1px;background:#ffe9bf52}#rail b{transform-origin:left;transform:scaleX(0);background:#ffedc2}
 #rail i{height:7px;width:7px;position:absolute;transform:translateX(-50%);left:0;background:#fff4dc;border-radius:50%}
+#home.locked svg{display:none}
+#home.locked::after{content:"归位";font-size:13px;color:#ffe4ab;letter-spacing:.06em;white-space:nowrap}
 #home svg,#pause svg{display:block;margin:auto;width:19px;height:19px}
 #tip{position:absolute;bottom:calc(var(--below) + 135px);left:var(--edge);font-size:12px;letter-spacing:.13em;line-height:1.8;color:#fff2d8;opacity:1}
 dialog{border:0;width:380px;max-width:92vw;max-height:86dvh;overflow:auto;padding:0 7% 28px;border-radius:8px;background:#fbf2e0;color:#473327;overscroll-behavior:contain;padding-inline:clamp(20px,7vw,35px)}
@@ -56,7 +58,7 @@ dialog{width:610px;max-width:93vw}dialog p{line-height:1.95;letter-spacing:.046e
 @media(max-width:610px){#verse{font-size:clamp(18px,5.31vw,24px);letter-spacing:.111em}#reads b,[data-gallery-embed] #reads b{font-size:clamp(17px,5vw,25px);letter-spacing:.05em}#reads i{display:none}#tip{bottom:calc(var(--below) + 118px)}[data-gallery-embed] #view svg{display:none}}@media(max-width:367px){#reads b,[data-gallery-embed] #reads b{font-size:16.5px}#ui>header>div{gap:2px}}
 @media(min-width:581px) and (min-height:490px){#tip{bottom:calc(var(--below) + 166px)}}
 #verse{max-width:90vw;text-wrap:balance;font-size:clamp(17px,3.31vw,26px);line-height:1.726;letter-spacing:.043em}#tip{letter-spacing:.07em}@media(max-width:570px){#verse{font-size:clamp(15px,4.21vw,21px);letter-spacing:.013em}#tip{bottom:calc(var(--below) + 132px);font-size:11px}dialog p{font-size:16px}dialog h2{font-size:24px}}@media(max-width:345px){#tip{letter-spacing:0px}}[data-gallery-embed] #tip{display:none}</style></head><body>
-<canvas id="world" tabindex="0" aria-label="拖动环望，双指缩放，触水生波；左右箭头转动，上下移动视点，空格暂停。"></canvas>
+<canvas id="world" tabindex="0" aria-label="拖动环望，双指缩放，触水生波；双击归位，左右箭头转动，上下移动视点，空格暂停。"></canvas>
 <section id="ui" data-scene-ui>
 <header><button id="reads" aria-label="打开《蜀道难》全文"><span><b>蜀道难</b><small>唐 · 李白</small></span><i>蜀道</i></button><div>
 <button id="view" title="切换景别"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="4"/></svg><span>行人</span></button>
@@ -904,6 +906,8 @@ function dance(u){
  place(mote,j,p.x+rx*cos(angle),p.y+rx*sin(angle)+age*.15,p.z+.082*sin(3.41*angle),rad,rad*1.37,rad)}
  mote.instanceMatrix.needsUpdate=true}
 
+// 手势只接管镜头；诗句、风物和人物仍按原来的时间演进。
+const locked={eye:V(),aim:V(),at:0,walker:V()}
 function camera(){
  let phone=cl((1-cam.aspect)/.56),eye=V(-1.771,2.898,30.478),P=farmer.position,mid=flock[0].bird.position
  target.set(-4.363,11.811,-10.291)
@@ -933,15 +937,17 @@ function camera(){
  shift(sm(63.671,68.894,t),.313,1.853,4.861+phone,0,1.316,-.52)
  shift(sm(69.471,74.721,t),1.082,1.269,3.349+phone,0,1.019,.137)
  shift(sm(74.624,79.999,t),3.611,2.061,7.65+phone*2.651,1.223,2.136,-1.533)}
- let keep=sm(.06,1.026,abs(yaw))*(mode?0:1-sm(6.213,12.088,t)+sm(55.938,61.79,t)*(1-sm(65,69,t)))
+ if(manual&&f){eye.copy(locked.eye);target.copy(locked.aim)}
+ else{locked.eye.copy(eye);locked.aim.copy(target);locked.at=t;locked.walker.copy(P)}
+ let keep=sm(.06,1.026,abs(yaw))*(mode?0:1-sm(6.213,12.088,locked.at)+sm(55.938,61.79,locked.at)*(1-sm(65,69,locked.at)))
  if(keep>0){
- let goal=P.clone().add(V(0,.911,0))
+ let goal=locked.walker.clone().add(V(0,.911,0))
  eye.lerp(V(goal.x+1.031,goal.y+1.816,goal.z+5.997),keep);target.lerp(goal,keep)}
  let D=eye.sub(target),phi=Math.atan2(D.x,D.z)+yaw,theta=cl(Math.asin(D.y/D.length())+pitch,-1.183,1.381),dist=D.length()*rad
- if(abs(yaw)>.001&& (keep>0||mode===1||!mode&&t>=19.751&&t<35.944||!mode&&t>66.2)){
- let factor=mode===1||!mode&&t>=19.751&&t<35.944||!mode&&t>66.2?1:keep
+ if(abs(yaw)>.001&& (keep>0||mode===1||!mode&&locked.at>=19.751&&locked.at<35.944||!mode&&locked.at>66.2)){
+ let factor=mode===1||!mode&&locked.at>=19.751&&locked.at<35.944||!mode&&locked.at>66.2?1:keep
  phi+=(cl(phi,.073,3.017)-phi)*factor}
- if(abs(yaw)>.001&&(mode===2||(!mode&&t>=47.867&&t<55.938))){
+ if(abs(yaw)>.001&&(mode===2||(!mode&&locked.at>=47.867&&locked.at<55.938))){
  let extra=max(0,phi-.162);phi=cl(phi,-2.69,.162);theta=cl(theta+.281*extra,-1.13,1.198)}
  cam.position.set(target.x+dist*sin(phi)*cos(theta),max(.233,target.y+dist*sin(theta)),target.z+dist*cos(phi)*cos(theta))
  let C=cam.position
@@ -952,12 +958,19 @@ function camera(){
  C.copy(target).addScaledVector(span,(i-1)/66);break}}}
  if(C.z>-53&&C.z<27&&C.y<36)C.x=cl(C.x,edge(C.z,-1,C.y)+.644,min(edge(C.z,1,C.y)-.947,abs(C.z+9.31)<3.17?6.175:99))
  if(abs(C.x)<8.764&&C.z<-28.841&&C.y<30)C.z=-28.841
- if((keep>.91||mode===1||!mode&&t>=19.751&&t<35.944||!mode&&t>66.2)&&C.distanceTo(target)<2.99*min(1,rad)){
+ if((keep>.91||mode===1||!mode&&locked.at>=19.751&&locked.at<35.944||!mode&&locked.at>66.2)&&C.distanceTo(target)<2.99*min(1,rad)){
  let n=C.clone().sub(target).normalize();C.copy(target).addScaledVector(n,3.195*min(1,rad))
  C.x=max(C.x,edge(C.z,-1,C.y)+.612,target.x+.192);C.z=max(C.z,-28.838)}
  cam.lookAt(target);cameraVersion=Math.atan2(C.x-target.x,C.z-target.z);cam.updateMatrixWorld()}
-function choose(k){mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=["行人","崖瀑","剑阁","归位"][mode]}
-function scrub(v){t=cl(v,0,79.984);last=performance.now();dirty=true;el('#tip').hidden=true}
+function handoff(on){
+ if(manual===on)return
+ manual=on
+ const home=el('#home')
+ home.classList.toggle('locked',on)
+ home.setAttribute('aria-label',on?'镜头归位，恢复自动运镜':'镜头归位')
+}
+function choose(k){mode=k;handoff(false);yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=["行人","崖瀑","剑阁","归位"][mode]}
+function scrub(v){if(manual||mode)choose(0);t=cl(v,0,79.984);last=performance.now();dirty=true;el('#tip').hidden=true}
 function setPause(v){paused=v;let name=paused?'播放':'暂停';pauseButton.setAttribute('aria-label',name);pauseButton.title=name
 el('#pause path').setAttribute('d',paused?'M4 2L16 9 4 16Z':'M4 2h3v14H4zm7 0h3v14h-3z');last=performance.now();dirty=true}
 setPause(paused)
@@ -972,21 +985,28 @@ rail.onpointerdown=e=>{rail.setPointerCapture(e.pointerId);scrubbing=true;slide(
 rail.onpointermove=e=>{if(scrubbing)slide(e)}
 rail.onlostpointercapture=()=>{scrubbing=false;last=performance.now()}
 rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();scrub(e.key==='Home'?0:e.key==='End'?79.98:t+(e.key==='ArrowRight'?1:-1));e.stopPropagation()}}
-const touch=new Map;let movement=0
+const touch=new Map;let movement=0,lastTap=-1000,tapX=0,tapY=0
 function pinchSpan(){let [a,b]=touch.values();return b?Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY):1}
-can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);if(!touch.size)movement=0;touch.set(e.pointerId,e);el('#tip').hidden=true}
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);movement=touch.size?30:0;touch.set(e.pointerId,e);el('#tip').hidden=true}
 can.onpointermove=e=>{let old=touch.get(e.pointerId);if(!old)return;let before=pinchSpan();touch.set(e.pointerId,e)
 let x=e.clientX-old.clientX,y=e.clientY-old.clientY;movement+=Math.hypot(x,y)
+if(touch.size===1&&movement<4)return
 if(touch.size>1){rad=cl(rad*before/max(1,pinchSpan()),.58,1.75);movement=30}
 else{yaw=cl(yaw-x*3.13/innerWidth,-2.97,2.97);pitch=cl(pitch+1.58*y/innerHeight,-.211,.787)}
-dirty=manual=true}
-can.onpointerup=e=>{if(movement<6)stir(e);touch.delete(e.pointerId);dirty=true}
+handoff(true);dirty=true}
+can.onpointerup=e=>{
+ if(movement<4&&touch.size===1){
+  const now=performance.now()
+  if((manual||mode)&&now-lastTap<340&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<28){choose(0);lastTap=-1000}
+  else{stir(e);lastTap=now;tapX=e.clientX;tapY=e.clientY}
+ }else lastTap=-1000
+ touch.delete(e.pointerId);dirty=true}
 can.onlostpointercapture=e=>touch.delete(e.pointerId)
-can.onwheel=e=>{e.preventDefault();rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);dirty=true}
+can.onwheel=e=>{e.preventDefault();if(!e.deltaY)return;handoff(true);rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);dirty=true}
 addEventListener('keydown',e=>{if(dialog.open||e.target.tagName==='BUTTON')return
 if(e.code==='Space')setPause(!paused)
 else if(e.code==='Home')choose(0)
-else if(e.key.startsWith('Arrow')){yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);dirty=manual=true}
+else if(e.key.startsWith('Arrow')){yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);handoff(true);dirty=true}
 else return;e.preventDefault()})
 addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='poetic-realms-visibility'){hidden=!e.data.visible;last=performance.now();dirty=true}})
 document.addEventListener('visibilitychange',()=>{last=performance.now();dirty=true})
