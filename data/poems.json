@@ -4991,7 +4991,7 @@
       "hardness": "H3",
       "visualBrief": "中秋明月、夜空与古亭",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5025,7 +5025,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "one-moon-two-windows-3d",
+          "title": "一月两窗 · 3D 水调歌头",
+          "path": "scenes/shuidiaogetou/one-moon-two-windows-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（莲纹酒盏、瓦当、月台栏柱、海棠花窗和宫檐）",
+            "杯随腕动，影随人转；双楼与月相转场。面颈由 CC0 MakeHuman hm08 改制。"
+          ],
+          "status": "prototype",
+          "description": "人把杯举到月下。风举起两袖，脚边的影子也跟着起舞。沿红窗望过去，千里外，另一座楼里也有人未睡。可拖动镜头，轻触夜色添风。"
+        }
+      ]
     },
     {
       "id": "huanxisha-qingquansi",
