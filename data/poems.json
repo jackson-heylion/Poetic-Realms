@@ -478,6 +478,19 @@
       },
       "scenes": [
         {
+          "id": "a-cup-below-nanshan-3d",
+          "title": "篱下一盏 · 3D 闻菊",
+          "path": "scenes/yinjiu-wu/a-cup-below-nanshan-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "WebGL · 六重山体、暮云与九只归鸟",
+            "双段关节解算、指尖摘菊、青瓷与几何花瓣"
+          ],
+          "status": "prototype",
+          "description": "篱下独坐，一茎白菊从指间升到眼前。人抬头，南山在眼，九只鸟从面前掠过；再低头，花已在青瓷盏中。可侧转到肩后看采菊，轻点拂花，双指或滚轮推近。点庐、菊、山、还或拖动细线换段。用杯承花为艺术演绎，不作生平与器物复原。"
+        },
+        {
           "id": "east-fence-chrysanthemum",
           "title": "东篱采菊 · 悠然见南山",
           "path": "scenes/yinjiu-wu/east-fence-chrysanthemum.html",
