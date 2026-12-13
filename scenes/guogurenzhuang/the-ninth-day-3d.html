@@ -56,6 +56,7 @@ dialog{width:610px;max-width:93vw}dialog p{line-height:1.95;letter-spacing:.046e
 @media(max-width:610px){#verse{font-size:clamp(18px,5.31vw,24px);letter-spacing:.111em}#reads b,[data-gallery-embed] #reads b{font-size:clamp(17px,5vw,25px);letter-spacing:.05em}#reads i{display:none}#tip{bottom:calc(var(--below) + 118px)}[data-gallery-embed] #view svg{display:none}}@media(max-width:367px){#reads b,[data-gallery-embed] #reads b{font-size:16.5px}#ui>header>div{gap:2px}}
 @media(min-width:581px) and (min-height:490px){#tip{bottom:calc(var(--below) + 166px)}}
 #bottom #tip{position:static;margin:0 0 .53em;}
+#home[data-return] svg{display:none}#home[data-return]::after{content:"归位";display:block;font-size:14px;letter-spacing:.04em;white-space:nowrap;color:#ffe7ac}
 </style></head><body>
 <canvas id="world" tabindex="0" aria-label="拖动环望，双指缩放，轻触引风；左右箭头转动，上下移动视点，空格暂停。"></canvas>
 <section id="ui" data-scene-ui>
@@ -787,6 +788,7 @@ const wRay=new T.Raycaster(),waterline=new T.Plane(normalUp.clone(),0),hitWater=
 function ripple(e){call=t;wRay.setFromCamera(V2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),cam);if(wRay.ray.intersectPlane(waterline,hitWater))burst.set(hitWater.x,hitWater.z,t);else burst.set(0,0,t)}
 
 function camera(){
+ if(heldOrbit){manualCamera();return}
  let phone=cl((1-cam.aspect)/.56),eye=V(.277,1.734+.43*phone,.897+.394*phone)
  target.set(-.035,.998,.02)
  function go(k,x,y,z,a,b,c){if(k>0){eye.lerp(V(x,y,z),k);target.lerp(V(a,b,c),k)}}
@@ -825,24 +827,25 @@ function camera(){
  if(inner)cam.position.z=max(.118,cam.position.z)
  if(!inner&&!gardens)cam.position.z=min(-1.69,cam.position.z)
  cam.lookAt(target);cameraVersion=phi}
-// A drag explores; a pause locks the pose. When cinema is playing the camera
-// settles back to its authored orbit. Explicit alternate viewpoints stay selected.
-let glide=null,homeMode=''
-function releaseOrbit(){
-  if(mode||touch.size||!manual)return
-  glide={yaw,pitch,rad,dt:0}
-}
-function relaxOrbit(dt,prev){
- if(mode||paused||scrubbing||touch.size||!glide)return
- if([0,...cuts].some(v=>prev<v&&v<=t)||prev>t){
-  yaw=pitch=0;rad=1;manual=false;glide=null
-  return}
- glide.dt+=cl(dt*.001,0,.102)
- let rest=1-sm(.815,2.558,glide.dt)
- yaw=glide.yaw*rest;pitch=glide.pitch*rest;rad=1+(glide.rad-1)*rest
- if(rest===0){glide=null;manual=false}}
-function choose(k){glide=null;mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=["席上","窗外","东篱","归位"][mode]}
-function scrub(v){t=cl(v,0,47.984);last=performance.now();dirty=true;el('#tip').hidden=true}
+// A drag explores a fixed point in space. It never overrides the actors' clock.
+// Capture both eye and aim, not just the turn relative to the moving camera.
+let heldOrbit=null,homeMode=''
+function lockOrbit(){
+ if(heldOrbit||!f)return
+ let delta=cam.position.clone().sub(target),d=max(.0001,delta.length())
+ heldOrbit={inside:mode===1||!mode&&(t<11||t>=22&&t<33),buds:mode===3||!mode&&t>=33,focus:target.clone(),az:Math.atan2(delta.x,delta.z),el:Math.asin(cl(delta.y/d,-1,1)),d}
+ manual=true}
+function manualCamera(){
+ let q=heldOrbit,theta=cl(q.el+pitch,q.inside?-.199:-.66,1.478),phi=q.az+cl(yaw,q.inside?-1.192:q.buds?-1.588:-2.172,q.inside?1.192:q.buds?1.59:2.172),len=q.d*rad
+ target.copy(q.focus)
+ let cx=target.x+len*sin(phi)*cos(theta),z=target.z+len*cos(phi)*cos(theta),y=target.y+len*sin(theta)
+ y=max(.146,y)
+ if(q.buds)z=min(-1.588,z)
+ if(q.inside)z=max(.118,z)
+ if(!q.buds&&!q.inside)z=min(-1.69,z)
+ cam.position.set(cx,y,z);cam.lookAt(target);cameraVersion=phi}
+function choose(k){heldOrbit=null;mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=["席上","窗外","东篱","归位"][mode]}
+function scrub(v){if(heldOrbit||mode)choose(0);t=cl(v,0,47.984);last=performance.now();dirty=true;el('#tip').hidden=true}
 function setPause(v){paused=v;let name=paused?'播放':'暂停';pauseButton.setAttribute('aria-label',name);pauseButton.title=name
 el('#pause path').setAttribute('d',paused?'M4 2L16 9 4 16Z':'M4 2h3v14H4zm7 0h3v14h-3z');last=performance.now();dirty=true}
 setPause(paused)
@@ -859,19 +862,20 @@ rail.onlostpointercapture=()=>{scrubbing=false;last=performance.now()}
 rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();scrub(e.key==='Home'?0:e.key==='End'?47.98:t+(e.key==='ArrowRight'?1:-1));e.stopPropagation()}}
 const touch=new Map;let movement=0
 function pinchSpan(){let [a,b]=touch.values();return b?Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY):1}
-can.onpointerdown=e=>{glide=null;can.setPointerCapture(e.pointerId);if(!touch.size)movement=0;touch.set(e.pointerId,e);el('#tip').hidden=true}
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);if(!touch.size)movement=0;touch.set(e.pointerId,e);el('#tip').hidden=true}
 can.onpointermove=e=>{let old=touch.get(e.pointerId);if(!old)return;let before=pinchSpan();touch.set(e.pointerId,e)
 let x=e.clientX-old.clientX,y=e.clientY-old.clientY;movement+=Math.hypot(x,y)
+if(touch.size===1&&movement<4)return;lockOrbit();
 if(touch.size>1){rad=cl(rad*before/max(1,pinchSpan()),.58,1.75);movement=30}
 else{yaw=cl(yaw-x*3.13/innerWidth,-2.97,2.97);pitch=cl(pitch+1.58*y/innerHeight,-.211,.787)}
 dirty=manual=true}
-can.onpointerup=e=>{if(movement<6)ripple(e);touch.delete(e.pointerId);releaseOrbit();dirty=true}
-can.onlostpointercapture=e=>{if(touch.delete(e.pointerId))releaseOrbit()}
-can.onwheel=e=>{e.preventDefault();rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);manual=true;releaseOrbit();dirty=true}
+can.onpointerup=e=>{if(movement<4)ripple(e);touch.delete(e.pointerId);dirty=true}
+can.onlostpointercapture=e=>touch.delete(e.pointerId)
+can.onwheel=e=>{e.preventDefault();lockOrbit();rad=cl(rad*Math.exp(.00113*e.deltaY),.58,1.75);manual=true;dirty=true}
 addEventListener('keydown',e=>{if(dialog.open||e.target.tagName==='BUTTON')return
 if(e.code==='Space')setPause(!paused)
 else if(e.code==='Home')choose(0)
-else if(e.key.startsWith('Arrow')){yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);dirty=manual=true;releaseOrbit()}
+else if(e.key.startsWith('Arrow')){lockOrbit();yaw=cl(yaw+(e.key==='ArrowRight'?.129:e.key==='ArrowLeft'?-.129:0),-2.97,2.97);pitch=cl(pitch+(e.key==='ArrowUp'?.113:e.key==='ArrowDown'?-.113:0),-.211,.787);dirty=manual=true}
 else return;e.preventDefault()})
 addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='poetic-realms-visibility'){hidden=!e.data.visible;last=performance.now();dirty=true}})
 document.addEventListener('visibilitychange',()=>{last=performance.now();dirty=true})
@@ -880,7 +884,7 @@ document.addEventListener('visibilitychange',()=>{last=performance.now();dirty=t
 
 function ui(){
  let label=manual||mode?'镜头归位':'从头重播'
- if(homeMode!==label){homeMode=label;el('#home').setAttribute('aria-label',label);el('#home').title=label}
+ if(homeMode!==label){homeMode=label;el('#home').setAttribute('aria-label',label);el('#home').title=label;el('#home').toggleAttribute('data-return',manual||mode!==0)}
  let i=cues.length-1;while(i>0&&cuts[i]>t)i--
 let next=i
 if(verse!==i||next!==phase){verse=i;phase=next
@@ -889,13 +893,13 @@ el('#rail b').style.transform='scaleX('+t/duration+')';el('#rail i').style.left=
 function draw(now){
 if(hidden||document.hidden||dialog.open||lost||fault){last=now;requestAnimationFrame(draw);return}
 if((paused||scrubbing)&&!dirty){last=now;requestAnimationFrame(draw);return}
-const dt=now-last,prev=t
+const dt=now-last
 if(!dirty&&dt<(low?31:14.2)){requestAnimationFrame(draw);return}
 if(f&&!(paused||scrubbing))t=(t+cl(dt/1e3,0,.375))%duration
 if(f>4&&!low){slow=dt>43?slow+1:max(0,slow-2);if(slow>8){low=true;resize()}}
 
 
-relaxOrbit(dt,prev);last=now;time.value=t;
+last=now;time.value=t;
 climate(t);exhale(t);feast(t);opening(t);camera();placeSky();ui();r.render(scene,cam);f++;dirty=false
 if(f===1&&!fault){el('#notice').hidden=true;can.dataset.mode='webgl';document.documentElement.dataset.ready=true;setTimeout(()=>el('#tip').hidden=true,5600)
 if(parent!==window&&location.protocol!=='file:')parent.postMessage({type:'poetic-realms:scene-ready'},location.origin)}
@@ -906,7 +910,7 @@ requestAnimationFrame(draw)}
 window.__qa=()=>{
 let p=[supper.getWorldPosition(V()),host.face.getWorldPosition(V()),guest.face.getWorldPosition(V()),cups[0].position,cups[1].position,stalk.localToWorld(bloomers[0].h.clone()),millet.position,guest.base.position,host.arms[0][3].getWorldPosition(V()),shutters[0][1].position,V(-2.128,3.124,-17.907),V(5.921,3.1,-15.7)]
 let cloth=host.cloth[0],wristPoint=V().fromBufferAttribute(cloth.geometry.attributes.position,1117)
-return {t,f,paused,mode,orbit:[yaw,pitch,rad],manual,homeMode,workshopStats,dialog:dialog.open,verse,phase,cam:cam.position.toArray(),target:target.toArray(),yaw:cameraVersion,pitch,rad,call,pulse:burst.toArray(),guest:p[7].toArray(),head:p[1].toArray(),cup:p[3].toArray(),left:p[8].toArray(),right:p[4].toArray(),tip:p[5].toArray(),toast,opens,shutter:p[9].x,arrival,blossom,pace,grip:gap,ip,level:stalk.rotation.x,arm:host.arms[0][2].rotation.x,skin:cloth.applyBoneTransform(1117,wristPoint).toArray(),bones:cloth.skeleton.bones.length,leafCount:closeLeaf,projections:p.map(v=>v.clone().project(cam).toArray()),tri:r.info.render.triangles,calls:r.info.render.calls,dimensions:[can.width,can.height],low}}
+return {t,f,paused,mode,orbit:[yaw,pitch,rad],manual,locked:!!heldOrbit,homeMode,workshopStats,dialog:dialog.open,verse,phase,cam:cam.position.toArray(),target:target.toArray(),yaw:cameraVersion,pitch,rad,call,pulse:burst.toArray(),guest:p[7].toArray(),head:p[1].toArray(),cup:p[3].toArray(),left:p[8].toArray(),right:p[4].toArray(),tip:p[5].toArray(),toast,opens,shutter:p[9].x,arrival,blossom,pace,grip:gap,ip,level:stalk.rotation.x,arm:host.arms[0][2].rotation.x,skin:cloth.applyBoneTransform(1117,wristPoint).toArray(),bones:cloth.skeleton.bones.length,leafCount:closeLeaf,projections:p.map(v=>v.clone().project(cam).toArray()),tri:r.info.render.triangles,calls:r.info.render.calls,dimensions:[can.width,can.height],low}}
 requestAnimationFrame(draw)})()
 
 </script></body></html>
