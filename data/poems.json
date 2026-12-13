@@ -3907,7 +3907,7 @@
       "hardness": "H3",
       "visualBrief": "边关城墙、荒野月色与远征路",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -3935,7 +3935,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-empty-track-3d",
+          "title": "月照来路 · 3D 出塞",
+          "path": "scenes/chusai/the-empty-track-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（风蚀关门、垛口、足迹与挽马改模）",
+            "MakeHuman hm08 面颈（CC0）、牵风披巾、马步关节与风沙"
+          ],
+          "status": "prototype",
+          "description": "长路不见归人。关外沙粒漫过脚印，城上衣巾忽然扬起，马匹沿阴山山脚折回。轻点让塞上再起一阵风。"
+        }
+      ]
     },
     {
       "id": "congjunxing",
