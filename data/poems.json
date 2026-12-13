@@ -4270,7 +4270,7 @@
       "hardness": "H4",
       "visualBrief": "昏黄天云、北风飞雁与雪幕",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -4306,7 +4306,21 @@
         "mode": "online-text-reviewed",
         "warning": "依据可查的在线电子文本核对，未与权威纸本古籍逐字校勘；异文见 sourceNote。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-shoulder-3d",
+          "title": "识君 · 3D 别董大二首·其一",
+          "path": "scenes/biedongda/the-shoulder-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（乌木七弦琴、扁雁薄翼、辙间冬丘及行囊）",
+            "折翼雁阵、风雪原野和关节联动；MakeHuman hm08 面颈（CC0）"
+          ],
+          "status": "prototype",
+          "description": "北风迎面，肩上却有一只手。等董大重新负琴上路，头顶落单的雁也追上了同伴。轻触可唤来一阵风。"
+        }
+      ]
     },
     {
       "id": "chuzhouxijian",
