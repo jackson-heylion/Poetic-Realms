@@ -2343,7 +2343,7 @@
       "hardness": "H3",
       "visualBrief": "夕阳乡村、牧归牛羊与归家农人",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -2374,7 +2374,22 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "home-before-night-3d",
+          "title": "候归 · 3D 渭川",
+          "path": "scenes/weichuan-tianjia/home-before-night-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（雉羽、颈喙与桑叶眠蚕，Cycles 核图）",
+            "田垄、柴扉与落日长影",
+            "牛羊归巷、雉鸣、野老与荷锄人"
+          ],
+          "status": "prototype",
+          "description": "沿斜阳下的窄巷，看牛羊先归，老人倚杖等候。拖动环看，轻触吹动麦穗，点四景可回看。"
+        }
+      ]
     },
     {
       "id": "chunxiao",
