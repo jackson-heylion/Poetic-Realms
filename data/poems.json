@@ -5181,7 +5181,7 @@
       "hardness": "H5",
       "visualBrief": "上元夜市、灯火与焰火",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5215,7 +5215,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-dim-side-of-the-fair-3d",
+          "title": "蓦然回首 · 3D 青玉案",
+          "path": "scenes/yuanxi/the-dim-side-of-the-fair-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（鱼灯、流苏、雪柳、花冠、雕车、马匹）",
+            "灯会巡游、鱼龙舞与回望；人脸基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "初看是千树灯火，再看是流光里的雕车、鱼龙与雪柳。循着花影在人群中穿行，最后回身望一眼来路。轻触可添一簇星雨。"
+        }
+      ]
     },
     {
       "id": "pozhenzi",
