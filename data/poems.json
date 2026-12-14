@@ -7760,7 +7760,7 @@
       "hardness": "H4",
       "visualBrief": "塞外军旅行帐、千帐灯火与风雪",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7788,7 +7788,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-sound-of-snow-3d",
+          "title": "帐外一更 · 3D 长相思·山一程",
+          "path": "scenes/changxiangsi/the-sound-of-snow-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（雪山、千顶营帐、帐帷、刻花旅匣、黄铜风灯与干叶）",
+            "越过冻河，随雪花穿过帐帘，看它在旧叶上化成水珠"
+          ],
+          "status": "prototype",
+          "description": "越岭才见满谷帐灯，推近其中一盏。风吹起门帘，一片雪落在故园带来的干叶上。"
+        }
+      ]
     },
     {
       "id": "cunju",
