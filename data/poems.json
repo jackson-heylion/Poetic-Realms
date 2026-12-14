@@ -6454,7 +6454,7 @@
       "hardness": "H4",
       "visualBrief": "山路曲折转入村落的空间揭示",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6481,7 +6481,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "a-knock-after-dark-3d",
+          "title": "月下叩门 · 3D 游山西村",
+          "path": "scenes/youshanxicun/a-knock-after-dark-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（山岩、瓦顶、乡酿器具、鼓面、门钹与门环）",
+            "柳岸遮挡与转弯见村、月下叩门。可选合成箫鼓，默认静音。"
+          ],
+          "status": "prototype",
+          "description": "山路消失在青岩后。转过去，门上还挂着社鼓的红绸。夜里，轻叩两声。"
+        }
+      ]
     },
     {
       "id": "linan-chunyu",
