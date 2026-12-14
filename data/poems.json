@@ -7329,7 +7329,7 @@
       "hardness": "H4",
       "visualBrief": "扬州萧瑟古桥与河面冷月",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7363,7 +7363,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "after-the-horn-3d",
+          "title": "桥上清角 · 3D 扬州慢·淮左名都",
+          "path": "scenes/yangzhouman/after-the-horn-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（青石券拱、旧鞍、芍药、枯槐和荠菜）",
+            "一镜穿桥，冷月倒影追着初生花蕊起伏"
+          ],
+          "status": "prototype",
+          "description": "一副旧鞍，一城荠麦。清角远去，空桥下只剩月色，红药开在无人经过的石缝里。"
+        }
+      ]
     },
     {
       "id": "tianjingsha",
