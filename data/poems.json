@@ -6512,7 +6512,7 @@
       "hardness": "H3",
       "visualBrief": "临安夜雨、小楼与晨巷",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6539,7 +6539,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "outside-the-guest-window-3d",
+          "title": "杏花巷 · 3D 临安春雨初霁",
+          "path": "scenes/linan-chunyu/outside-the-guest-window-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（檐瓦、竹篮、杏枝、茶筅、建盏、砚台、铜铃）",
+            "纱帘掀动、雨水落地与街面反射、茶沫成花；合成雨声与铃声默认静音。"
+          ],
+          "status": "prototype",
+          "description": "隔着客窗听一夜春雨，走进清晨的临安。枝头的杏花，又开在盏里。"
+        }
+      ]
     },
     {
       "id": "bushuazi-yongmei",
