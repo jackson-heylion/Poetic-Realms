@@ -5841,7 +5841,7 @@
       "hardness": "H2",
       "visualBrief": "春园落花、双燕归来",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5872,7 +5872,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-swallow-knows-3d",
+          "title": "归来双燕 · 3D 浣溪沙",
+          "path": "scenes/huanxisha-yanshu/the-swallow-knows-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（花口杯、残英、双燕、泥巢与翅羽）",
+            "落花与燕翼在空中错身；人物面部基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "一朵花坠向小园，两只燕子循旧巢飞回。他走完整条香径，回过身时，石上的杯子仍在原处。可转视角，轻触起风。"
+        }
+      ]
     },
     {
       "id": "wanghaichao",
