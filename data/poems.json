@@ -6038,7 +6038,7 @@
       "hardness": "H4",
       "visualBrief": "秋天黄叶、寒烟与宽阔水面",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6072,7 +6072,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "one-drop-of-autumn-3d",
+          "title": "斜阳外 · 3D 苏幕遮",
+          "path": "scenes/sumuzhe-fanzhongyan/one-drop-of-autumn-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（刻脉银杏、层峦、剔花盏、青釉壶、朱漆盘、楼窗）",
+            "三维景深随镜头变焦；江面实时反射，灯火、窗扇、纸角与盏中月影随风而动。"
+          ],
+          "status": "prototype",
+          "description": "银杏落在江上，窗外的斜阳引出故园。月下的酒盏旁，一滴露又漾开同样的波纹。"
+        }
+      ]
     },
     {
       "id": "yujiaao",
