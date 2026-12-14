@@ -7141,7 +7141,7 @@
       "hardness": "H5",
       "visualBrief": "银河星空与神话鹊桥",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7171,7 +7171,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "under-the-weft-3d",
+          "title": "星河如练 · 3D 鹊桥仙·纤云弄巧",
+          "path": "scenes/queqiaoxian/under-the-weft-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（喜鹊身羽、长尾、展翼、飞羽、两岸岩峰）",
+            "实景深度星尘、展翼归群与两颗星的相逢"
+          ],
+          "status": "prototype",
+          "description": "两颗星穿过薄云，在群鹊展翼处相逢。桥散了，隔着银河，它们依然彼此照亮。"
+        }
+      ]
     },
     {
       "id": "tashaxing",
