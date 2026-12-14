@@ -7085,7 +7085,7 @@
       "hardness": "H3",
       "visualBrief": "梅雨小镇、池塘蛙声与夜灯",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7110,7 +7110,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "when-the-lamp-sheds-3d",
+          "title": "一子落灯花 · 3D 约客",
+          "path": "scenes/yueke/when-the-lamp-sheds-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（黛瓦檐房、池蛙、瓷灯、灯芯与黑白棋子）",
+            "塘边蛙囊起伏、两盏茶与灯下两声棋响"
+          ],
+          "status": "prototype",
+          "description": "夜雨中的蛙声此起彼落，叩过棋盘的那一声之后，只有灯花落了。"
+        }
+      ]
     },
     {
       "id": "queqiaoxian",
