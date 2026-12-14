@@ -7394,7 +7394,7 @@
       "hardness": "H2",
       "visualBrief": "秋日晚霞、老树石桥与古道瘦马",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7421,7 +7421,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-road-keeps-going-3d",
+          "title": "古道向晚 · 3D 天净沙·秋思",
+          "path": "scenes/tianjingsha/the-road-keeps-going-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（老树筋脉、石券桥、乌鸦飞羽、瘦马与马蹄）",
+            "日暮沉入驿路，振翅归巢和落蹄扬尘分向而行"
+          ],
+          "status": "prototype",
+          "description": "归鸦越过石桥投向亮灯的村舍。古道上，风吹枯藤，四只蹄各自在尘土里留下足迹。"
+        }
+      ]
     },
     {
       "id": "tianjingsha-qiu",
