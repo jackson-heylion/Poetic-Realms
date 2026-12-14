@@ -6398,7 +6398,7 @@
       "hardness": "H2",
       "visualBrief": "河面小舟、孩童撑伞",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6423,7 +6423,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "two-paper-sails-3d",
+          "title": "借一阵风 · 3D 舟过安仁",
+          "path": "scenes/zhouguo-anren/two-paper-sails-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（舟板、竹编、篙棹、油纸伞骨与伞面）",
+            "按风向张合的双伞与随船移动的尾浪。"
+          ],
+          "status": "prototype",
+          "description": "小篓里还滴着水。天上没有雨，船上的两把伞却接连撑开。"
+        }
+      ]
     },
     {
       "id": "youshanxicun",
