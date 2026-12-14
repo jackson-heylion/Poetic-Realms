@@ -7265,7 +7265,7 @@
       "hardness": "H3",
       "visualBrief": "初阳雨后荷塘、荷叶滴水",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7298,7 +7298,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "where-the-oar-dreams-3d",
+          "title": "梦入芙蓉浦 · 3D 苏幕遮·燎沉香",
+          "path": "scenes/sumuzhe-zhou/where-the-oar-dreams-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（镂盖三足香炉、麻雀、脉纹荷叶、莲房、重瓣花冠、船身）",
+            "一阵风依次托起风荷，炉中香烟渐远，轻舟入浦"
+          ],
+          "status": "prototype",
+          "description": "檐上小雀振翅，日光驱散叶上的水珠。船在吴门的梦里轻轻回转，划进荷花深处。"
+        }
+      ]
     },
     {
       "id": "yangzhouman",
