@@ -7640,7 +7640,7 @@
       "hardness": "H3",
       "visualBrief": "桃花庵院与落英",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7673,7 +7673,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "a-petal-on-the-wine-3d",
+          "title": "盏中春 · 3D 桃花庵歌",
+          "path": "scenes/taohuange/a-petal-on-the-wine-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（桃树虬干、花萼与重瓣桃花、酒盏、庵院瓦顶、磨损的墓碑和青麦）",
+            "年光掠过桃枝，花瓣随风落进酒盏，循车辙看麦子长遍旧墓"
+          ],
+          "status": "prototype",
+          "description": "一座山坞，两条车辙。跟随一瓣桃花从枝上沉入杯中，再从杯口望见一片无人认识的旧碑。"
+        }
+      ]
     },
     {
       "id": "linjiangxian-yangshen",
