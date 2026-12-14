@@ -6170,7 +6170,7 @@
       "hardness": "H5",
       "visualBrief": "岳阳楼、洞庭巨湖和天气变化",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6199,7 +6199,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-same-lake-twice-3d",
+          "title": "此楼两望 · 3D 岳阳楼记",
+          "path": "scenes/yueyanglouji/the-same-lake-twice-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（楼阁、翼角、斗栱、舵舟、湖岛、沙鸥、文房）",
+            "同一扇窗对照风雨与晴明。水面实时投影，桅杆、鸥翼可转。"
+          ],
+          "status": "prototype",
+          "description": "两次登的是同一座楼。同一扇窗纳入洞庭的骤雨、晴光与月色，最终落笔到忧与乐。17 处选句，可展开全文。"
+        }
+      ]
     },
     {
       "id": "xiao-jingci",
