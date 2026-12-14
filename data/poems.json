@@ -5392,7 +5392,7 @@
       "hardness": "H2",
       "visualBrief": "茅屋溪畔、夏草与乡居",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5425,7 +5425,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "one-seed-for-me-3d",
+          "title": "小儿剥莲 · 3D 清平乐",
+          "path": "scenes/qingpingle-cunju/one-seed-for-me-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（竹篾笼、莲房、茅苫与豆秧）",
+            "五人动作、双手求解和剥莲分离；面部基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "低檐下两位老人说着话。溪东一把锄头翻土，篱边一条竹篾穿过鸡笼。镜头贴近草席，一粒莲子刚离开莲蓬。可手动转看五口人。"
+        }
+      ]
     },
     {
       "id": "rumengling-xiting",
