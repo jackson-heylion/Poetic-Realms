@@ -5456,7 +5456,7 @@
       "hardness": "H3",
       "visualBrief": "暮日溪亭、划舟误入藕花",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5493,7 +5493,21 @@
         "mode": "online-text-reviewed",
         "warning": "依据可查的在线电子文本核对，未与权威纸本古籍逐字校勘；异文见 sourceNote。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "twice-the-oar-3d",
+          "title": "争渡 · 3D 如梦令",
+          "path": "scenes/rumengling-xiting/twice-the-oar-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（柳叶舟、桨、荷花、鹭身与羽翼）",
+            "同桨两次入水、荷梗让路、群鹭离滩；面部基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "停杯回舟，越划越进了藕花深处。第一次桨下水，荷梗动了；第二次桨快到船尾，白鹭才离开浅滩。可转镜看船舷和飞羽。"
+        }
+      ]
     },
     {
       "id": "rumengling-yushu",
