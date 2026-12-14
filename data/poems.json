@@ -6914,7 +6914,7 @@
       "hardness": "H4",
       "visualBrief": "南宋临安城与重楼湖景",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6942,7 +6942,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-other-capital-3d",
+          "title": "簾外兩京 · 3D 题临安邸",
+          "path": "scenes/tilinandi/the-other-capital-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（飞檐筒瓦、朱漆柱础、酒盏与琵琶）",
+            "湖上灯火、风动绡帘与旧图的空间遮挡"
+          ],
+          "status": "prototype",
+          "description": "临安暮色，重楼如梦。暖风吹过空席，借一幅汴州旧图点破眼前的繁华。"
+        }
+      ]
     },
     {
       "id": "youyuanbuzhi",
