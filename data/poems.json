@@ -6631,7 +6631,7 @@
       "hardness": "H3",
       "visualBrief": "江岸春绿、夜泊与归乡明月",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6656,7 +6656,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "moon-at-moorings-3d",
+          "title": "缆绳未解 · 3D 泊船瓜洲",
+          "path": "scenes/bochuanguazhou/moon-at-moorings-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（船篷、木肋、古渡、盘缆、柳芽、江南丘陵）",
+            "泊船浮力、缆绳收放、沿岸次第翻绿与月色倒映。"
+          ],
+          "status": "prototype",
+          "description": "隔水望山，江南的春风吹到渡头。明月又照在那枚系舟的绳结上。"
+        }
+      ]
     },
     {
       "id": "shuhuyin",
