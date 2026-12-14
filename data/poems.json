@@ -7599,6 +7599,19 @@
       },
       "scenes": [
         {
+          "id": "sleep-on-the-milky-way-3d",
+          "title": "枕上银河 · 3D 题龙阳县青草湖",
+          "path": "scenes/tilongyang-xianqingcaohu/sleep-on-the-milky-way-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（洞庭水岸和白芦、乌篷与刻纹木船、灯盏、芦花飞絮）",
+            "随一粒芦絮入水，借镜面和船尾波把星河托到船底"
+          ],
+          "status": "prototype",
+          "description": "洞庭深夜，小舟从弥散的芦花旁漂过。镜头从低处追一粒白絮，顺着水中的银河抬起，看清船下满天星。"
+        },
+        {
           "id": "starlit-boat",
           "title": "星河在水 · 满船清梦",
           "path": "scenes/tilongyang-xianqingcaohu/starlit-boat.html",
