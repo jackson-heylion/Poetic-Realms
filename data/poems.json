@@ -6973,7 +6973,7 @@
       "hardness": "H2",
       "visualBrief": "古园门外、红杏探出围墙",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6998,7 +6998,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "beyond-the-wicket-3d",
+          "title": "一扉不启 · 3D 游园不值",
+          "path": "scenes/youyuanbuzhi/beyond-the-wicket-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（苔坎、竹编柴门、铜环、花萼、瓣片与筒瓦）",
+            "屐齿凹痕、两次敲环和越过墙脊的红杏枝"
+          ],
+          "status": "prototype",
+          "description": "两道屐痕，一扇不应声的门。只有越过墙脊的红杏，送了一瓣到门外。"
+        }
+      ]
     },
     {
       "id": "xiangcun-siyue",
