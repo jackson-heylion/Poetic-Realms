@@ -6230,7 +6230,7 @@
       "hardness": "H3",
       "visualBrief": "杭州西湖盛夏荷塘与朝阳",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6255,7 +6255,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "red-in-the-east-3d",
+          "title": "一塘晨色 · 3D 晓出净慈寺送林子方",
+          "path": "scenes/xiao-jingci/red-in-the-east-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（钟檐、远山、卷叶、花蕊与瓣面）",
+            "莲塘倒影、透光花瓣与滚露。"
+          ],
+          "status": "prototype",
+          "description": "从净慈寺檐铃掠过西湖，露水滑出荷叶，满塘的碧色里，朝阳只照亮一枝红。"
+        }
+      ]
     },
     {
       "id": "xiaochi",
