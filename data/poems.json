@@ -5722,7 +5722,7 @@
       "hardness": "H3",
       "visualBrief": "颍州西湖轻舟、水波与绿岸；不是杭州西湖",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5754,7 +5754,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "a-petal-drifts-past-3d",
+          "title": "不觉船移 · 3D 采桑子",
+          "path": "scenes/caisangzi-xihu/a-petal-drifts-past-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（篷舟、短棹、沙禽与掠水羽翼）",
+            "镜面倒影与船行波，原创笙曲模拟；面部基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "不见风，也看不出船移。只有一朵浮花，慢慢从船头退到船尾。水纹碰到浅滩，惊起长脚的沙禽。可开声听堤上笙曲。"
+        }
+      ]
     },
     {
       "id": "dielianhua",
