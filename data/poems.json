@@ -6570,7 +6570,7 @@
       "hardness": "H2",
       "visualBrief": "断桥驿边的冬梅",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6600,7 +6600,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "still-on-the-bough-3d",
+          "title": "驿外一枝 · 3D 卜算子·咏梅",
+          "path": "scenes/bushuazi-yongmei/still-on-the-bough-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（断桥石、老梅树皮、花萼与五瓣、包铁木轮）",
+            "山雨与涟漪、风动梅枝、连续追随一瓣入土。"
+          ],
+          "status": "prototype",
+          "description": "风雨后掉下一瓣白梅，落入车辙。等木轮过去，再找桥边那枝花。"
+        }
+      ]
     },
     {
       "id": "bochuanguazhou",
