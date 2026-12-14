@@ -6855,7 +6855,7 @@
       "hardness": "H2",
       "visualBrief": "半亩清池、倒映云影",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6883,7 +6883,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "unclouded-3d",
+          "title": "方塘见天 · 3D 观书有感",
+          "path": "scenes/guanshu/unclouded-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（方塘条石、叠泉、山岩、竹叶与涧蕨）",
+            "折射卵石河床、动态镜像、溪流入池与同一枚叶的水路"
+          ],
+          "status": "prototype",
+          "description": "从一池天光往下看，静水里藏着卵石；溯一枚叶的来路，找到泉水入塘的缺口。"
+        }
+      ]
     },
     {
       "id": "tilinandi",
