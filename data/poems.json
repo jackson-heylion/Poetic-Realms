@@ -7452,7 +7452,7 @@
       "hardness": "H3",
       "visualBrief": "秋村夕照、暮霞与寒鸦",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7477,7 +7477,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "five-colours-under-the-wing-3d",
+          "title": "一雁入秋 · 3D 天净沙·秋",
+          "path": "scenes/tianjingsha-qiu/five-colours-under-the-wing-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（孤村瓦檐、零落枝枒、寒鸦与鸿雁、五裂红枫、金菊和芒草）",
+            "从暮烟到雁影，再沿水入花丛"
+          ],
+          "status": "prototype",
+          "description": "村烟散入暮色，一只雁贴水掠过。镜头跟着水中翅影，从青山绿水转入白草、红叶和黄花。"
+        }
+      ]
     },
     {
       "id": "tongguan",
