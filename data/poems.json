@@ -6103,7 +6103,7 @@
       "hardness": "H4",
       "visualBrief": "边塞群峰、军城与暮烟",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6139,7 +6139,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-gate-closes-at-sunset-3d",
+          "title": "雁过孤城 · 3D 渔家傲",
+          "path": "scenes/yujiaao/the-gate-closes-at-sunset-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（山脊、夯土城楼、木门与铜铺首、家书）",
+            "风蚀沟壑、夯土剖面、门板年纹、霜枝与烛光。飞雁用双关节驱动；可开启远管。"
+          ],
+          "status": "prototype",
+          "description": "雁阵穿过秋岭，孤城合门。檐下霜色渐白，家书仍叠在一杯浊酒旁。可旋转镜头，听一段远管。"
+        }
+      ]
     },
     {
       "id": "yueyanglouji",
