@@ -7931,7 +7931,7 @@
       "hardness": "H3",
       "visualBrief": "岩缝竹林、劲风与山石",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7956,7 +7956,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "roots-in-the-schist-3d",
+          "title": "风历四方 · 3D 竹石",
+          "path": "scenes/zhushi/roots-in-the-schist-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（断崖、岩棱、竹鞭、根须、箨片、竹节、侧枝与竹叶）",
+            "根系穿过两片山石之间的实缝，风先后自东、西、南、北到来，分节的翠竹从同一处弯折回弹。"
+          ],
+          "status": "prototype",
+          "description": "一线竹根，两瓣破岩。镜头从云崖移到根须，随竹梢看尽四方来风。"
+        }
+      ]
     },
     {
       "id": "jihai",
