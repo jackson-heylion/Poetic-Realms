@@ -7875,7 +7875,7 @@
       "hardness": "H2",
       "visualBrief": "牛背牧童、蝉鸣与林荫",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7900,7 +7900,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "when-the-bell-stops-3d",
+          "title": "林樾忽静 · 3D 所见",
+          "path": "scenes/suojian/when-the-bell-stops-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（山岩、榆木、叶脉、黄牛、犄角、分蹄、铜铃、竹笛与蝉翼）",
+            "蹄步与土路相合，竹笛随鞍摇动，牛铃由步伐带响，树上的鸣蝉鼓膜开合。"
+          ],
+          "status": "prototype",
+          "description": "从铜铃跟到林荫，再循声看一只蝉。牛蹄收住，叶影还在动。"
+        }
+      ]
     },
     {
       "id": "zhushi",
