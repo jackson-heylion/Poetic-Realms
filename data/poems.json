@@ -7987,7 +7987,7 @@
       "hardness": "H2",
       "visualBrief": "春末落花入泥与新芽生长",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -8012,7 +8012,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-spring-we-leave-3d",
+          "title": "春泥犹暖 · 3D 己亥杂诗·其五",
+          "path": "scenes/jihai/the-spring-we-leave-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（行笥、铜扣与缠藤鞭柄、庭树、海棠花瓣与花蕊、土块、花茎、叶片和报春花）",
+            "一瓣落红从枝头随风入土，镜头沿同一条曲线跟入春泥。暮雨退去，旁边的花芽展开。"
+          ],
+          "status": "prototype",
+          "description": "落日下的一瓣海棠，雨后的第一朵报春花。一段运镜从长路收回庭前。"
+        }
+      ]
     }
   ]
 }
