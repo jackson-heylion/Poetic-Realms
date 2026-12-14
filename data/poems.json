@@ -7029,7 +7029,7 @@
       "hardness": "H3",
       "visualBrief": "江南秧田、山原与烟雨",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7054,7 +7054,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "silk-into-rice-3d",
+          "title": "蚕箔秧针 · 3D 乡村四月",
+          "path": "scenes/xiangcun-siyue/silk-into-rice-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（水田土埂、桑叶、蚕茧与竹匾、稻秧叶鞘）",
+            "田埂间的倒影、雨丝与叶梢落水的涟漪"
+          ],
+          "status": "prototype",
+          "description": "烟雨压低山色，蚕匾里的茧刚晾上，秧尖的水珠又落进了新田。"
+        }
+      ]
     },
     {
       "id": "yueke",
