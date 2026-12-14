@@ -6743,7 +6743,7 @@
       "hardness": "H2",
       "visualBrief": "冬日墙角白梅与冷雾",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6768,7 +6768,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "winter-breath-3d",
+          "title": "雪后闻香 · 3D 梅花",
+          "path": "scenes/meihua/winter-breath-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（白梅、花蕊、老干、筒瓦、冰棱与积雪）",
+            "三维花瓣舒展、雪粒滑落、风穿月洞门与绢带摆动"
+          ],
+          "status": "prototype",
+          "description": "雪霁的墙角，五枚梅瓣在一阵寒风里次第舒开。穿过圆门，绢带才被那股风轻轻掀起。"
+        }
+      ]
     },
     {
       "id": "chunri",
