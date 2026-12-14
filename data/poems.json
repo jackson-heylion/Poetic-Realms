@@ -5903,7 +5903,7 @@
       "hardness": "H5",
       "visualBrief": "北宋杭州繁华水城、桥梁街巷",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5940,7 +5940,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-bridge-and-the-bore-3d",
+          "title": "潮过钱塘 · 3D 望海潮",
+          "path": "scenes/wanghaichao/the-bridge-and-the-bore-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（青石画桥、珠串、翻卷绫罗、堤柳楼阁、桂花与荷灯）",
+            "钱塘潮头逐浪演算，西湖倒影随镜面和船位变化。箫鼓声为浏览器实时合成。"
+          ],
+          "status": "prototype",
+          "description": "柳永笔下的杭州。一条江卷起白浪，一片湖收拢万家灯。循画桥去看潮头，顺船灯旋回满城夜色。声音默认关闭。"
+        }
+      ]
     },
     {
       "id": "yulinling",
