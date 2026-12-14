@@ -5323,7 +5323,7 @@
       "hardness": "H3",
       "visualBrief": "郁孤台一带江山与东流水势",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5361,7 +5361,21 @@
         "mode": "online-text-reviewed",
         "warning": "依据可查的在线电子文本核对，未与权威纸本古籍逐字校勘；异文见 sourceNote。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "no-hill-can-hold-it-3d",
+          "title": "山外还有水 · 3D 菩萨蛮",
+          "path": "scenes/pusa-man/no-hill-can-hold-it-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（斗笠竹篾、岩崖、重檐与鹧鸪）",
+            "东去的斗笠与日暮倒影；可开启合成鸟鸣"
+          ],
+          "status": "prototype",
+          "description": "江上一顶系着红带的斗笠，从郁孤台下漂过一座座青山。循着它一直向东，黄昏里，林间传来两声鹧鸪。拖动环望，轻触江面起涟漪，鸟鸣可选。"
+        }
+      ]
     },
     {
       "id": "qingpingle-cunju",
