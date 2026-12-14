@@ -5971,7 +5971,7 @@
       "hardness": "H3",
       "visualBrief": "雨后长亭、舟边柳岸与离别",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6007,7 +6007,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "dew-on-the-mooring-3d",
+          "title": "无语 · 3D 雨霖铃",
+          "path": "scenes/yulinling/dew-on-the-mooring-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（寒蝉、翅脉、兰舟、篷席、发簪）",
+            "执手与松手由双人关节驱动。面部基于 MakeHuman hm08（CC0）。蝉声由浏览器实时合成。"
+          ],
+          "status": "prototype",
+          "description": "骤雨初歇，檐角水珠坠落，两只手也慢慢分开。转过烟波再看同一只手，掌心里只余一片柳叶。可旋转、暂停与重看，蝉声默认关闭。"
+        }
+      ]
     },
     {
       "id": "sumuzhe-fanzhongyan",
