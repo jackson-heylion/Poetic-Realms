@@ -5524,7 +5524,7 @@
       "hardness": "H2",
       "visualBrief": "昨夜风雨与次晨海棠",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5556,7 +5556,21 @@
         "mode": "digital-exact-match",
         "warning": "来源为社区电子转录，尚未逐字与纸本校勘；保留原语料字形和标点。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "a-bough-behind-the-blind-3d",
+          "title": "帘外海棠 · 3D 如梦令",
+          "path": "scenes/rumengling-yushu/a-bough-behind-the-blind-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（重瓣海棠、叶脉、湿瓣、竹帘、青釉小盏与绦穗）",
+            "帘竹逐行卷起，院中由雨入晴；人物面部基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "一夜的风雨收在阶前。卷帘人答话时，几朵红花还贴着檐角；循她的视线往下看，才知道春色去哪儿了。可转视角，轻触起风。"
+        }
+      ]
     },
     {
       "id": "shengshengman",
