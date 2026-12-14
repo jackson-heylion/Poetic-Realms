@@ -5653,7 +5653,7 @@
       "hardness": "H2",
       "visualBrief": "薄雾深院、重阳菊影",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -5691,7 +5691,21 @@
         "mode": "online-text-reviewed",
         "warning": "依据可查的在线电子文本核对，未与权威纸本古籍逐字校勘；异文见 sourceNote。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "a-thread-of-camphor-3d",
+          "title": "一缕 · 3D 醉花阴",
+          "path": "scenes/zuihuayin/a-thread-of-camphor-3d.html",
+          "model": "GPT-6.3 Astra（max）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（鎏金兽炉、云头玉枕、重瓣菊与小酒杯）",
+            "炉烟流动、纱帐风变形和卷帘，面部基于 MakeHuman hm08（CC0）"
+          ],
+          "status": "prototype",
+          "description": "瑞脑香从金兽口里一息一息散开，玉枕上移过半夜的纱影。回到东篱，镜头从杯口降到袖边，帘外正起西风。可转镜，轻触起风。"
+        }
+      ]
     },
     {
       "id": "caisangzi-xihu",
