@@ -6687,7 +6687,7 @@
       "hardness": "H3",
       "visualBrief": "田畴环水、双山对门",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -6712,7 +6712,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "through-the-double-gate-3d",
+          "title": "两山入户 · 3D 书湖阴先生壁",
+          "path": "scenes/shuhuyin/through-the-double-gate-3d.html",
+          "model": "GPT-6.3 Astra（max 初制，persistent 精修）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（竹扫帚、榫板柴扉、铜门环、田畦花株、山体石岸）",
+            "竹叶扫痕、分畦花木、河流环田与风推院门。"
+          ],
+          "status": "prototype",
+          "description": "从一把竹扫帚，到一水绕田。回到檐下，等风把两座山送进院里。"
+        }
+      ]
     },
     {
       "id": "meihua",
