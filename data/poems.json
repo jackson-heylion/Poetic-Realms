@@ -7819,7 +7819,7 @@
       "hardness": "H3",
       "visualBrief": "早春村庄、柳堤与儿童放鸢",
       "textReview": "待版本校勘",
-      "sceneStatus": "available",
+      "sceneStatus": "prototype",
       "scenePath": null,
       "model": null,
       "tools": [],
@@ -7844,7 +7844,21 @@
         "mode": "online-text-reviewed",
         "warning": "根据链接中可查的古典作品在线文本编录；未逐字对纸本古籍校勘，异文与版本分歧须以 sourceNote 为准。"
       },
-      "scenes": []
+      "scenes": [
+        {
+          "id": "the-first-kite-3d",
+          "title": "东风过柳 · 3D 村居",
+          "path": "scenes/cunju/the-first-kite-3d.html",
+          "model": "GPT-6.3 Astra（persistent）",
+          "tools": [
+            "Three.js r160（内嵌 MIT 许可）",
+            "Blender 4.5.14 LTS（春堤、河石、瓦屋、杨柳、黄莺、书册、竹轴与燕形纸鸢）",
+            "同一阵东风掠过莺羽和柳梢，吹动书页，卷线轮随纸鸢飞升放线。"
+          ],
+          "status": "prototype",
+          "description": "柳枝扫水，书页翻起。草坡上的燕形纸鸢乘风越过村前的屋顶。"
+        }
+      ]
     },
     {
       "id": "suojian",
