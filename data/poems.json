@@ -5498,14 +5498,14 @@
           "id": "twice-the-oar-3d",
           "title": "争渡 · 3D 如梦令",
           "path": "scenes/rumengling-xiting/twice-the-oar-3d.html",
-          "model": "GPT-6.3 Astra（max）",
+          "model": "GPT-6.3 Astra（Max，初版）；GPT-6.2 Astra（Ultra，本次优化）",
           "tools": [
             "Three.js r160（内嵌 MIT 许可）",
             "Blender 4.5.14 LTS（柳叶舟、桨、荷花、鹭身与羽翼）",
-            "同桨两次入水、荷梗让路、群鹭离滩；面部基于 MakeHuman hm08（CC0）"
+            "同桨两次入水、手桨约束与船身反应；面部基于 MakeHuman hm08（CC0），盘髻、布料、视线和眨眼为场景内制作"
           ],
           "status": "prototype",
-          "description": "停杯回舟，越划越进了藕花深处。第一次桨下水，荷梗动了；第二次桨快到船尾，白鹭才离开浅滩。可转镜看船舷和飞羽。"
+          "description": "停杯回舟，越划越进了藕花深处。看女子俯身探桨、拉水再抬桨，船身受力微侧；第二桨划过，白鹭才离开浅滩。可转镜看手、桨与水面。"
         }
       ]
     },

@@ -62,7 +62,7 @@ dialog{width:610px;max-width:93vw}dialog p{line-height:1.95;letter-spacing:.046e
 <canvas id="world" tabindex="0" aria-label="拖动环望，双指缩放，触水生波；左右箭头转动，上下移动视点，空格暂停。"></canvas>
 <section id="ui" data-scene-ui>
 <header><button id="reads" aria-label="打开《如梦令·常记溪亭日暮》全文"><span><b>如梦令·常记溪亭日暮</b><small>宋 · 李清照</small></span><i>藕花</i></button><div>
-<button id="view" title="切换景别"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="4"/></svg><span>溪亭</span></button>
+<button id="view" title="切换景别"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="4"/></svg><span>随词</span></button>
 <button id="read">全诗</button></div></header>
 <div id="bottom"><div id="tip">拖动环望 · 双指推近 · 轻触水面</div><p id="verse">常记溪亭日暮，沉醉不知归路。</p>
 <footer><nav aria-label="四景"><button data-at="0" aria-label="日暮">亭</button><button data-at="1" aria-label="入荷">舟</button><button data-at="2" aria-label="争渡">渡</button><button data-at="3" aria-label="惊飞">鹭</button></nav>
@@ -331,7 +331,7 @@ vec3 atmosphere=airAt(normalize(vec3(reflected.x,abs(reflected.y),reflected.z)))
 reflectedSky=mix(reflectedSky,atmosphere,.152+.369*smoothstep(.21,.746,n.y)*smoothstep(.44,.721,abs(uv.x-.5)));
 vec3 lightDir=normalize(mix(solar,lunar,night));
 float shimmer=max(0.,dot(reflected,lightDir));
-float sparkle=pow(shimmer,116.)*.391+pow(shimmer,472.)*1.061+pow(shimmer,1194.)*3.56;
+float sparkle=pow(shimmer,101.)*.269+pow(shimmer,405.)*.622+pow(shimmer,978.)*1.98;
 float trough=smoothstep(-.107,.372,pos.y-.26*dusk);
 vec3 sea=mix(vec3(.012,.091,.073),vec3(.042,.272,.241),trough);
 sea+=vec3(.016,.203,.141)*smoothstep(.295,.83,breaking)*(.333+.733*max(0.,dot(n,solar)));
@@ -518,15 +518,64 @@ function lilies(t){
 // https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data
 // Hair, facial detailing, cut & folded robes and sleeve geometry original to this study.
 // Shoulders and elbows share vertex weights, so there is no hard joint at the bend.
-const faceskin=mat(0xfff9f4,{vertexColors:true,roughness:.689,side:T.DoubleSide})
-const fibrous=painted('#fffbee',ctx=>{
-for(let i=0;i<256;i++){
-ctx.fillStyle='rgba(51,46,41,'+num(.02,.097)+')';ctx.fillRect(i,0,1,256)
-ctx.fillStyle='rgba(65,48,28,'+num(.028,.131)+')';ctx.fillRect(0,i,256,1)}
-for(let j=0;j<8;j++)for(let i=0;i<8;i++){
-ctx.save();ctx.translate((i+.5*(j%2))*32,32*j)
-ctx.strokeStyle='rgba(93,52,16,.147)';ctx.lineWidth=2
-for(let n=0;n<4;n++){ctx.rotate(PI*.5);ctx.beginPath();ctx.ellipse(0,6,3,5,0,0,tau);ctx.stroke()}ctx.restore()}})
+// Retain the source head. Local-position pigments refine the cheek shading and drive gaze/blinks
+// inside the original sockets rather than adding protruding eyeballs or any portrait texture.
+const gaze={value:new T.Vector3(0,0,0)}
+const faceskin=mat(0xfff2e9,{vertexColors:true,roughness:.585,side:T.DoubleSide})
+faceskin.onBeforeCompile=shader=>{
+ shader.uniforms.oarGaze=gaze
+ shader.vertexShader='varying vec3 oarFace;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+  '#include <begin_vertex>\noarFace=position;')
+ shader.fragmentShader='varying vec3 oarFace; uniform vec3 oarGaze;\n'+shader.fragmentShader.replace('#include <color_fragment>',
+  `#include <color_fragment>
+  if(oarFace.z>.075&&oarFace.y>-.068&&oarFace.y<.067){
+   float cheek=exp(-pow((abs(oarFace.x)-.052)*42.,2.)-pow((oarFace.y+.015)*52.,2.));
+   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.075,.91,.90),cheek*.59);
+   float socketX=(abs(oarFace.x)-.0315)/.0136;
+   float socketY=(oarFace.y-.0336+.0015*socketX)/.0064;
+   float oval=1.-smoothstep(.71,1.1,length(vec2(socketX,socketY)));
+   float opened=(1.-smoothstep(.37,.78,abs(socketY)/(1.-oarGaze.z*.91)))*oval;
+   vec2 track=vec2(socketX-oarGaze.x*sign(oarFace.x),socketY-oarGaze.y);
+   float iris=1.-smoothstep(.48,.57,length(vec2(track.x,track.y*.58)));
+   float pupil=1.-smoothstep(.225,.328,length(vec2(track.x,track.y*.58)));
+   vec3 eye=mix(vec3(.56,.46,.40),vec3(.117,.053,.028),iris);
+   eye=mix(eye,vec3(.028,.018,.013),pupil*.91);
+   float catchlight=1.-smoothstep(.067,.18,length(vec2(track.x+.156,track.y*.58-.192)));
+   eye=mix(eye,vec3(.80,.70,.56),.79*catchlight*iris);
+   vec3 closed=mix(vec3(.37,.19,.132),vec3(.091,.042,.031),1.-smoothstep(.04,.19,abs(socketY)));
+   eye=mix(closed,eye,opened);
+   diffuseColor.rgb=mix(diffuseColor.rgb,eye,oval*.87);
+  }`)
+}
+const hairShape=relief.faceRain.attributes.position
+for(let i=0;i<hairShape.count;i++){
+ const y=hairShape.getY(i),top=sm(.102,.205,y)
+ if(top>0)hairShape.setXYZ(i,hairShape.getX(i)*(1-.063*top),y-.035*top,hairShape.getZ(i)-.013*top)
+}
+hairShape.needsUpdate=true;relief.faceRain.computeVertexNormals();relief.faceRain.computeBoundingSphere()
+const faceColors=relief.faceRain.attributes.color
+for(let i=0;i<hairShape.count;i++){
+ const y=hairShape.getY(i),red=faceColors.getX(i),green=faceColors.getY(i),blue=faceColors.getZ(i)
+ // Recolor the old saturated upper ornament that was included in the source mesh.
+ if(y>.116&&red>.032&&red>green*1.45&&green>blue*1.21){
+  faceColors.setXYZ(i,red*.56,green*.68,blue*.86)
+ }
+}
+faceColors.needsUpdate=true
+const fibrous=painted('#d6d0c3',ctx=>{
+ // A low-contrast weave, not opaque flowers or an imitation print. Mipmaps keep the distant cloth quiet.
+ for(let j=0;j<128;j++){
+  const x=j*2
+  ctx.fillStyle=j%3?'rgba(247,235,210,.125)':'rgba(36,42,47,.115)';ctx.fillRect(x,0,1,256)
+  ctx.fillStyle=j%4?'rgba(240,229,211,.12)':'rgba(43,44,47,.113)';ctx.fillRect(0,x,256,1)
+ }
+ for(let j=0;j<340;j++){
+  const x=(j*83.17)%256,y=(j*159.12)%256
+  ctx.fillStyle=j%4?'rgba(250,233,198,.116)':'rgba(29,32,39,.093)'
+  ctx.fillRect(x,y,1.4+j%6*.7,.66)
+ }
+});fibrous.anisotropy=min(4,r.capabilities.getMaxAnisotropy())
+
 for(let name of ['sleeve','tunic','robe']){
 let g=relief[name],a=g.attributes.position,uv=[]
 for(let i=0;i<a.count;i++)uv.push(2*Math.atan2(a.getX(i),a.getZ(i))/PI,3.42*a.getY(i))
@@ -534,23 +583,28 @@ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))}
 function BONE(p,x=0,y=0,z=0){let b=new T.Bone();p.add(b);b.position.set(x,y,z);return b}
 function person(far,sex='m'){
 let base=G(scene),torso=BONE(base,0,.824),face=BONE(torso,0,.687),hem=BONE(base,0,.824),legs=[],arms=[],cloth=[]
-let fabric=mat(far?0x405967:0x817869,{map:fibrous,vertexColors:true,roughness:.955,side:T.DoubleSide})
-let flesh=mat(0xb27958)
-packed('tunic',torso,0,0,0,fabric);let folds=folded(hem,base,fabric)
+const fabric=new T.MeshPhysicalMaterial({color:0x7b899c,map:fibrous,vertexColors:true,roughness:.79,
+ sheen:.29,sheenRoughness:.81,sheenColor:0x8489a1,side:T.DoubleSide})
+let flesh=mat(0xbe9076,{roughness:.61})
+packed('tunic',torso,0,0,0,fabric)
+let folds=folded(hem,base,mat(0x68596a,{map:fibrous,vertexColors:true,roughness:.86,side:T.DoubleSide}))
+const foldEdge=mat(0x49465b,{map:fibrous}),lapel=mat(0x9d8592,{map:fibrous,roughness:.77})
+line(torso,[[-.103,.494,.098],[-.053,.432,.143],[.017,.375,.165],[.062,.282,.171],[.077,.170,.163]],.0073,foldEdge,22,7)
+line(torso,[[.104,.496,.094],[.046,.442,.143],[-.013,.394,.171],[-.06,.308,.173],[-.066,.222,.173]],.0066,lapel,22,7)
 packed(sex==='f'?'faceRain':far?'facePoet':'faceElder',face,0,0,0,faceskin)
-rod(torso,[0,.501,0],[0,.674,0],.065,flesh,.049,19)
-shell(torso,[[.517,.109,.083],[.538,.087,.081],[.55,.079,.079],[.594,.072,.074]],far?turq:bronze,32,.013)
-shell(torso,[[.028,.178,.17],[.093,.187,.169]],far?turq:bronze,27,.015)
-shell(torso,[[.564,.084,.081],[.583,.079,.077],[.602,.072,.075],[.604,.07,.074]],ivory,32,.003)
+rod(torso,[0,.501,0],[0,.674,0],.059,flesh,.052,26)
+shell(torso,[[.509,.092,.084],[.533,.078,.075],[.55,.070,.068],[.563,.067,.067]],foldEdge,32,.013)
+shell(torso,[[.027,.179,.171],[.075,.182,.170]],foldEdge,33,.018)
+shell(torso,[[.527,.075,.077],[.543,.069,.071],[.56,.064,.062]],ivory,40,.004)
 let tie=G(torso,.127,.088,.124)
-ring(tie,0,0,0,.027,.007,gold,17).rotation.y=.712
-for(let i=0;i<2;i++)line(tie,[[.006*i,0,.01],[i*.022,-.084,.017],[i*.027,-.249-i*.057,.019],[i*.037,-.309-i*.061,.006]],.0058,i?bronze:gold)
+ring(tie,0,0,0,.014,.0035,lapel,19).rotation.y=.712
+line(tie,[[0,0,.01],[.015,-.062,.017],[.025,-.164,.014],[.011,-.208,.011]],.0037,lapel,14,6)
 for(let s of signs){
  let upper=BONE(torso,s*.183,.423),elbow=BONE(upper,0,-.304),hand=BONE(elbow,0,-.323)
  let g=relief.sleeve.clone(),si=[],sw=[],a=g.attributes.position
  for(let i=0;i<a.count;i++){
    let v=-a.getY(i),b=sm(-.036,.073,v),c=sm(.211,.383,v)
-   let taper=1-.216*sm(.071,.314,v)-.36*sm(.367,.566,v)
+   let taper=.89-.173*sm(.071,.314,v)-.284*sm(.367,.566,v)
    a.setX(i,a.getX(i)*taper);a.setZ(i,a.getZ(i)*taper)
    si.push(0,1,2,3);sw.push(1-b,b*(1-c),b*c*(1-sm(.582,.659,v)),b*c*sm(.582,.659,v))}
  g.translate(s*.183,1.247,0)
@@ -558,6 +612,7 @@ for(let s of signs){
  let sk=new T.SkinnedMesh(g,fabric)
  base.add(sk);base.updateMatrixWorld(true)
  sk.bind(new T.Skeleton([torso,upper,elbow,hand]));sk.boundingSphere=new T.Sphere(V(s*.173,1.003,.174),.882);sk.frustumCulled=true;sk.castShadow=sk.receiveShadow=true;cloth.push(sk)
+ shell(hand,[[-.006,.029,.026],[.006,.032,.030],[.027,.034,.032]],foldEdge,26,.014)
  rod(elbow,[0,-.326,0],[0,-.226,0],.024,flesh,.039,18)
  let leg=BONE(base,s*.079,.689,0),knee=BONE(leg,0,-.336)
  rod(leg,[0,0,0],[0,-.331,0],.073,0x49332d,.048);rod(knee,[0,.014,0],[0,-.319,0],.051,0x574437,.034)
@@ -587,7 +642,7 @@ function wristIK(girl,location,arm){
  let a=girl.base.worldToLocal(u.getWorldPosition(V())),vec=goal.clone().sub(a)
  let d=cl(vec.length(),.146,.62)
  vec.normalize()
- let dir=V(s*.812,-.58,-.695),cross=dir.addScaledVector(vec,-dir.dot(vec)).normalize()
+ let dir=V(s*(.69+.24*(1-rowEffort)),-.72,-.23-.22*rowEffort),cross=dir.addScaledVector(vec,-dir.dot(vec)).normalize()
  let along=(.304*.304-.323*.323+d*d)/(2*d)
  let offset=cross.multiplyScalar(Math.sqrt(max(0,.304*.304-along*along))).addScaledVector(vec,along)
  let elbowDir=vec.multiplyScalar(d).sub(offset)
@@ -624,32 +679,51 @@ function sit(p,x,y,z,turn=0,k=1){
 function localAt(p,x,y,z){return p.base.localToWorld(V(x,y,z))}
 function faceAt(p){return p.face.localToWorld(V(0,.017,.092))}
 let exact=0
-function hold(p,i,pt,rx=-.71,ry=.031,rz=0){
- let h=p.arms[i][3],angle=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'YXZ'))
- let offset=p.grips[i].position.clone().multiplyScalar(p.base.scale.x).applyQuaternion(angle).applyQuaternion(p.base.quaternion)
- let desired=pt.clone().sub(offset)
- wristIK(p,desired,p.arms[i]);h.quaternion.multiply(angle)
- exact=max(exact,p.grips[i].getWorldPosition(V()).distanceTo(pt))}
-
+const gripErrors=[0,0],oarDirection=V(),shoulderLeft=V(),shoulderRight=V(),elbowLeft=V(),elbowRight=V()
+function hold(p,i,pt){
+ const arm=p.arms[i],h=arm[3]
+ // Shaft direction through the fingers; the wrist stays on the shoulder side of the grip.
+ const crossbar=oarDirection.clone().multiplyScalar(i?-1:1)
+ const wr=arm[1].getWorldPosition(V()).sub(pt)
+ const wristSide=wr.addScaledVector(crossbar,-wr.dot(crossbar)).normalize()
+ const worldOrientation=new T.Quaternion().setFromRotationMatrix(
+  new T.Matrix4().makeBasis(crossbar,wristSide,crossbar.clone().cross(wristSide).normalize()))
+ const offset=p.grips[i].position.clone().multiplyScalar(p.base.scale.x).applyQuaternion(worldOrientation)
+ wristIK(p,pt.clone().sub(offset),arm)
+ h.quaternion.copy(h.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(worldOrientation))
+ gripErrors[i]=p.grips[i].getWorldPosition(V()).distanceTo(pt)
+ exact=max(exact,gripErrors[i])
+}
 
 boatwoman.grips=[];palm(boatwoman)
-boatwoman.cloth[0].material.color.setHex(0xb6533c)
-let pin=G(boatwoman.face)
-ball(pin,0,.169,-.071,.091,.084,.073,hair)
-ball(pin,0,.153,-.105,.078,.057,.049,hair)
-rod(pin,[-.141,.154,-.08],[.117,.192,-.076],.004,gold)
-for(let j=0;j<2;j++){
- let x=j*.029-.118
- ball(pin,x,.189-.017*j,-.031,.022,.023,.021,j?ivory:gold)
- line(pin,[[x,.159,-.053],[x-.006,.081,-.067],[x-.013,.023,-.079]],.0016,gold,7,4)
- ball(pin,x-.013,.023,-.078,.005,.016,.006,ivory)}
-bake(pin)
+const knot=G(boatwoman.face,0,.132,-.086)
+// Low folded bun; tapered swept strands use the same hair pigment at varied gloss.
+const coilTone=[mat(0x211b20,{roughness:.56}),mat(0x2a2227,{roughness:.59}),mat(0x33282b,{roughness:.63})]
+const core=mesh(knot,new T.SphereGeometry(1,30,21),coilTone[0],0,0,-.006)
+core.scale.set(.082,.046,.073)
+for(let j=0;j<30;j++){
+ const a=j*tau/30
+ const arc=[]
+ for(let i=0;i<=12;i++){
+  const h=-1.08+2.16*i/12,b=a+.71*i/12+.063*sin(i*.54+j*.4)
+  arc.push([.0823*cos(h)*cos(b),.0463*sin(h),-.006+.0733*cos(h)*sin(b)])
+ }
+ line(knot,arc,.00039+.00011*(j%3),coilTone[j%11===0?2:j%3===0?1:0],12,4)
+}
+const join=mesh(knot,new T.SphereGeometry(1,25,18),coilTone[0],-.016,-.038,.018);join.scale.set(.068,.026,.052);join.rotation.z=-.34
+const hairpin=mat(0x85613c,{roughness:.45,metalness:.29})
+rod(knot,[-.093,-.013,-.023],[.067,.015,-.005],.0025,hairpin,.0017,10)
+const jadeTip=ball(knot,-.093,-.013,-.023,.0078,.0059,.0081,mat(0x8a9b86,{roughness:.39}));jadeTip.rotation.z=.19
+bake(knot)
+
 sit(boatwoman,0,0,0,0,.973)
 
 
 
 // All travel, both hands and the oar share a single time base, including on replay.
 const skiff=G(scene),shaft=G(skiff),grip=G(shaft),lowGrip=G(shaft,0,-.348,0),tip=G(shaft,0,-1.628,0)
+const reflectedLight=new T.PointLight(0xf8e4cf,.38,3.1,2)
+reflectedLight.position.set(.67,1.78,.83);skiff.add(reflectedLight)
 packed('rowing',skiff,0,0,0,porcelain)
 packed('paddle',shaft,0,0,0,porcelain)
 let spike=G(skiff)
@@ -660,52 +734,92 @@ for(let j=0;j<18;j++){
  let b=ring(spike,0,.287+j*.009,-1.19,.138+j*.003,.0061,j%2?0x966936:0x704521,33);b.rotation.x=PI/2}
 bake(spike)
 const plumeAt=V(),bladeAt=V(),leftP=V(),rightP=V(),bowP=V(),eyesAt=V(),knotAt=V(),prow=G(skiff,0,.531,2.11)
-let first=0,second=0,wet=0,boatSpeed=0
-const aimOar=V()
+let first=0,second=0,wet=0,boatSpeed=0,rowEffort=0,bladeDepth=0,strokeIndex=-1,strokePhase=0,bladeWaterline=0
+const strokePlan=[
+ {at:7.66,d:3.56,push:1.86,power:.47},{at:11.22,d:3.52,push:1.82,power:.48},
+ {at:14.74,d:3.42,push:1.71,power:.43},{at:18.16,d:3.61,push:1.53,power:.45},
+ {at:21.77,d:5.40,push:.90,power:.68},{at:27.17,d:5.85,push:2.73,power:1}
+]
 function where(s){
- return V(-.6+.63*sm(6.636,21.996,s)-.26*sm(23.61,26.418,s)+1.83*sm(29.953,44.3,s),
-   .037,-5.511+7.417*sm(6.647,23.915,s)+.846*sm(24.,27.36,s)+7.33*sm(29.74,43.49,s))}
-function stroke(s){
- let step=cl((s-8.381)/3.359,0,4),a=tau*step
- let forward=.913*cos(a)+.125
- first=sm(22.174,23.769,s)*(1-sm(25.411,27.018,s))
- second=sm(27.666,29.019,s)*(1-sm(31.817,33.314,s))
- let haul1=sm(23.269,26.471,s)*(1-sm(26.419,28.107,s))
- let haul2=sm(28.617,31.941,s)
- forward-=1.932*haul1+1.947*haul2
- let pitch=.177+.962*sm(8.31,9.01,s)*(1-sm(21.11,22.165,s))*(.5+.5*sin(a))+.919*first+1.013*second
- let y=.271+.533*pitch,z=.579*forward
- return V(Math.sqrt(max(.066,1-y*y-z*z)),-y,z).normalize()}
+ let advance=0
+ for(const a of strokePlan){
+  const u=(s-a.at)/a.d
+  advance+=a.push*(.68*sm(.20,.68,u)+.32*sm(.43,1.09,u))
+ }
+ return V(-.60+.79*sm(7.66,21.70,s)-.32*sm(23.12,26.99,s)+1.82*sm(29.97,46.11,s),
+  .049,-5.511+advance+4.51*sm(30.62,44.22,s))
+}
+function stroke(t){
+ strokeIndex=strokePlan.findIndex(a=>t>=a.at&&t<a.at+a.d)
+ const a=strokePlan[strokeIndex],u=a?cl((t-a.at)/a.d):0
+ strokePhase=u
+ const reach=sm(.03,.18,u),draw=sm(.22,.64,u),recover=sm(.68,.98,u)
+ const immerse=sm(.16,.25,u)*(1-sm(.60,.72,u))
+ rowEffort=(a?.power??0)*immerse*(.52+.48*sm(.21,.40,u))*(1-.34*sm(.51,.68,u))
+ first=strokeIndex===4?rowEffort:0;second=strokeIndex===5?rowEffort:0
+ return {reach,draw,recover,immerse,az:.27+.55*reach-1.47*draw+.92*recover,
+  depth:-.153+.258*immerse+.046*rowEffort}
+}
+const tipLocal=V(),tipWorld=V()
 function rowing(t){
  exact=0
- let loc=where(t)
- let angle
- boatSpeed=where(t+.05).distanceTo(where(t-.05))*10
- let axis=stroke(t);angle=.105+.073*sin(t*.517)-.239*first+.221*second
- skiff.position.copy(loc);skiff.position.y+=wave(loc.x,loc.z,t)+.0091*cos(t*2.133)
- skiff.rotation.set(.009*sin(t*2.087),angle,.021*sin(2.58*t)-.052*first-.089*second,'YXZ')
- shaft.position.set(.113+.043*axis.x,.91-.046*first+.031*second,.093+.091*axis.z)
- shaft.quaternion.setFromUnitVectors(down,axis).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),.644*cos(t*2.07)))
+ const loc=where(t),seq=stroke(t)
+ const angle=.118+.055*sin(t*.417)-.263*sm(22.37,25.18,t)+.303*sm(28.39,32.17,t)
+ boatSpeed=where(t+.045).distanceTo(where(t-.045))/.09
+ skiff.position.copy(loc)
+ skiff.position.y+=wave(loc.x,loc.z,t)+.0067*sin(t*2.01)-.018*rowEffort
+ skiff.rotation.set(.013*sin(t*1.57)-.031*rowEffort,angle,
+  .012*sin(t*1.92)-.065*rowEffort-.031*(seq.draw-seq.recover),'YXZ')
+ skiff.updateMatrixWorld(true)
+ const [x,z]=[.093+.067*seq.reach+.058*seq.draw-.026*seq.recover,
+  .037+.19*seq.reach-.306*seq.draw+.111*seq.recover]
+ shaft.position.set(x,.944-.068*seq.draw+.039*seq.recover-.019*rowEffort,z)
+ // Solve the tip against the nearby surface. Above the water on recovery, below only on the draw.
+ function shaftAxis(pitch){return V(cos(pitch)*cos(seq.az),-sin(pitch),cos(pitch)*sin(seq.az))}
+ let lo=.26,hi=1.22
+ for(let j=0;j<9;j++){
+  const pitch=(lo+hi)*.5
+  tipLocal.copy(shaft.position).addScaledVector(shaftAxis(pitch),1.628)
+  tipWorld.copy(tipLocal).applyMatrix4(skiff.matrixWorld)
+  if(tipWorld.y>wave(tipWorld.x,tipWorld.z,t)-seq.depth)lo=pitch
+  else hi=pitch
+ }
+ const axis=shaftAxis((lo+hi)*.5)
+ const feather=.17+.75*seq.recover-.17*seq.immerse
+ shaft.quaternion.setFromUnitVectors(down,axis).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),feather))
  skiff.updateMatrixWorld(true)
  leftP.copy(grip.getWorldPosition(V()));rightP.copy(lowGrip.getWorldPosition(V()))
+ oarDirection.copy(rightP).sub(leftP).normalize()
  bowP.copy(prow.getWorldPosition(V()));bladeAt.copy(tip.getWorldPosition(V()))
- wet=cl((-bladeAt.y+.023)*4.446)
- keel.set(loc.x,loc.z,angle,boatSpeed)
- if(wet>.032)paddle.set(bladeAt.x,bladeAt.z,t-.013-.16*wet)
+ bladeWaterline=wave(bladeAt.x,bladeAt.z,t)
+ bladeDepth=bladeWaterline-bladeAt.y;wet=sm(-.014,.090,bladeDepth)
+ keel.set(loc.x,loc.z,angle,min(1.4,boatSpeed))
+ if(wet>.042)paddle.set(bladeAt.x,bladeAt.z,t-.027-.157*wet)
  else paddle.set(0,0,-12)
- let p=boatwoman
- p.base.position.set(0,-.326,-.268).applyMatrix4(skiff.matrixWorld)
+ const p=boatwoman,u=strokePhase
+ p.base.position.set(-.031*rowEffort,-.326,-.268+.033*seq.reach-.025*seq.draw).applyMatrix4(skiff.matrixWorld)
  p.base.quaternion.copy(skiff.quaternion)
- p.torso.rotation.set(.149+.193*wet+.117*second,.193*axis.z-.262*wet,-.04-.031*wet)
- let surprise=sm(32.931,35.117,t),seekPath=sm(12.071,15.141,t)*(1-sm(18.077,22.237,t))
- p.face.rotation.set(.031+.135*wet+.284*seekPath-.342*surprise+.068*sin(2.818*t),
- -.611*(1.-sm(5.511,12.743,t))+.54*seekPath+.119*sin(.913*t)+.326*first-.69*surprise,-.037+.063*cos(1.763*t))
+ const breathe=.012*sin(t*2.91),load=rowEffort,returning=sm(.68,.91,u)
+ p.torso.rotation.set(.089+.122*seq.reach-.119*seq.draw+.085*load+breathe,
+  .137*seq.reach-.317*seq.draw+.149*returning-.045*load,-.023-.079*load+.016*returning)
+ // Quiet eye leads: check the passage, follow the blade, then look up as the birds leave.
+ const surprise=sm(32.93,34.51,t)*(1-.57*sm(35.6,39.5,t))
+ const searching=sm(12.07,15.14,t)*(1-sm(18.08,22.24,t))
+ const beforeCatch=sm(.10,.23,u)*(1-sm(.33,.63,u))
+ p.face.rotation.set(.042+.138*wet+.121*beforeCatch+.173*searching-.267*surprise+.021*sin(2.02*t),
+  -.383*(1-sm(6.27,10.82,t))+.337*searching+.216*first-.558*surprise+.047*sin(.81*t),
+  -.027+.029*cos(1.33*t)-.055*load)
+ let blink=0
+ for(const moment of [5.84,10.53,17.17,21.51,26.45,33.14,38.78,43.6]){
+  const a=abs(t-moment);if(a<.126)blink=max(blink,(1-a/.126)**1.9)
+ }
+ gaze.value.set(.11+.165*beforeCatch+.19*searching-.31*surprise,-.09-.17*wet+.22*surprise,blink)
  p.base.updateMatrixWorld(true)
- hold(p,0,leftP,-1.347,.298,-.381)
- hold(p,1,rightP,-.818,-.184,.047)
- eyesAt.copy(faceAt(p));knotAt.copy(p.face.localToWorld(V(-.118,.152,-.052)))}
-
-
+ hold(p,0,leftP);hold(p,1,rightP)
+ shoulderLeft.copy(p.arms[0][1].getWorldPosition(V()));shoulderRight.copy(p.arms[1][1].getWorldPosition(V()))
+ elbowLeft.copy(p.arms[0][2].getWorldPosition(V()));elbowRight.copy(p.arms[1][2].getWorldPosition(V()))
+ eyesAt.copy(faceAt(p));knotAt.copy(p.face.localToWorld(V(-.087,.118,-.096)))
+}
 
 // Every bird has its own lift time, gular fold, shoulder, fan joint and trailing legs.
 let flock=[],firstEye=V(),rightWing=V(),firstToe=V(),firstBody=V(),aloft=0,clearance=0,neckLength=0
@@ -773,6 +887,7 @@ let yaw=0,pitch=0,rad=1,t=0,mode=0,paused=matchMedia('(prefers-reduced-motion: r
 const target=V(),duration=48,stages=[...document.querySelectorAll('nav button')],dialog=el('#poem'),rail=el('#rail'),pauseButton=el('#pause')
 const seek=[2.593,17.253,29.475,37.38],cues=[[0,"常记溪亭日暮，沉醉不知归路。"],[11,"兴尽晚回舟，误入藕花深处。"],[22,"争渡，争渡，"],[33,"惊起一滩鸥鹭。"]],cuts=cues.map(v=>v[0])
 let scrubbing=false,manual=false,verse=-1,cameraVersion=0,phase=0,call=-10
+const fitCam=new T.PerspectiveCamera(38,1,.02,160)
 function resize(){let w=innerWidth,h=innerHeight;cam.aspect=w/h;cam.fov=w/h<.7?49:38;cam.updateProjectionMatrix()
 let d=low?.93:min(1.65,devicePixelRatio,Math.sqrt(1550000/(w*h)))
 r.setPixelRatio(d);r.setSize(w,h,false);let s=min(1,(low?348:691)/max(w,h));refl.setSize(Math.ceil(w*s),Math.ceil(h*s));dirty=true}
@@ -791,27 +906,48 @@ function camera(){
  target.set(-3.278,2.021,-6.191)
  function go(w,x,y,z,p,q,r){if(w>0){eye.lerp(V(x,y,z),w);target.lerp(V(p,q,r),w)}}
  function arbor(w){go(w,.551+phone*2.118,1.327+phone*.427,-1.25+phone*1.173,-3.71,1.794,-6.15)}
- function water(w){go(w,b.x+2.153+phone*.617,.741,b.z+1.674+phone*.712,b.x+.369,.752,b.z+.31)}
+ function water(w){
+  if(w<=0)return
+  const lens=skiff.localToWorld(V(2.89+phone*.76,1.56+phone*.22,2.24+phone*.89))
+  const focus=eyes.clone().lerp(bladeAt,.43+.025*wet).add(V(0,.117,0))
+  const skull=eyes.clone().add(V(0,.163,0))
+  const feet=skiff.localToWorld(V(-.13,.29,.21))
+  const spread=[skull,feet,leftP,rightP,bladeAt]
+  // Fit the whole action above the captions in both landscape and the narrow mobile crop.
+  const fit=fitCam;fit.aspect=cam.aspect;fit.fov=cam.fov;fit.updateProjectionMatrix()
+  fit.position.copy(lens);fit.lookAt(focus);fit.updateMatrixWorld(true)
+  let scale=1
+  for(const mark of spread){
+   const m=mark.clone().project(fit)
+   scale=max(scale,abs(m.x)/.77,abs(m.y)/.59)
+  }
+  lens.sub(focus).multiplyScalar(cl(1+1.12*(scale-1),1,1.63)).add(focus)
+  go(w,lens.x,lens.y,lens.z,focus.x,focus.y,focus.z)
+ }
+ function portrait(w){
+  const lens=skiff.localToWorld(V(-1.72-phone*.823,1.46+phone*.429,1.77+phone*.765))
+  const focus=eyes.clone().lerp(leftP,.32);focus.y-=.129
+  go(w,lens.x,lens.y,lens.z,focus.x,focus.y,focus.z)
+ }
  function birds(w){go(w,a.x+2.017+phone*.693,a.y+1.193,a.z-2.917-phone*1.558,a.x,a.y+.117,a.z)}
  if(!mode){
   arbor(sm(.151,2.971,t))
   go(sm(2.791,5.949,t),c.x+.459+phone*.197,c.y+.219,c.z+.503+phone*.133,c.x,c.y+.034,c.z)
-  go(t>7.057?1:0,-2.168+.311*sm(7.057,8.741,t),1.374,-3.543,eyes.x,eyes.y-.151,eyes.z)
+  portrait(t>7.057?1:0)
   go(sm(8.641,12.279,t),b.x-2.786-phone*.373,1.571,b.z+3.233+phone*2.807,b.x,.791,b.z-.131)
   go(sm(12.277,16.777,t),b.x-2.336+phone*.747,2.746+phone*.221,b.z-2.676-phone*.331,b.x,.737,b.z+.987)
   go(sm(16.712,19.41,t),b.x-.593,.834,b.z-2.386-phone*.951,lilyAt.x,lilyAt.y*.784,lilyAt.z)
-  go(t>20.417?1:0,b.x+2.414+phone*1.331,1.371,b.z+.934+phone*1.663,b.x+.543,.811,b.z+.139)
-  go(sm(22.487,25.532,t),b.x+2.116+phone*1.089,.754,b.z+1.229+phone*.972,b.x+.572,.771,b.z+.064)
-  go(sm(25.803,28.437,t),b.x+2.441+phone*.917,1.142,b.z-.783-phone*.481,b.x+.532,.734,b.z+.199)
-  water(sm(28.141,30.773,t))
+  water(t>=20.417?1:0)
+
   go(sm(30.841,32.663,t),1.628+phone*.747,.467,10.079-phone*.975,a.x,a.y+.081,a.z)
   go(sm(32.693,34.329,t),a.x+1.453+phone*1.34,a.y+.266,a.z-1.061-phone*.819,a.x,a.y+.187,a.z)
   go(sm(33.659,35.374,t),a.x*.49+1.461+phone*1.741,a.y*.766+1.217,a.z*.51+2.33-phone*1.626,a.x*.566+.171,a.y*.651+.433,a.z*.69+3.74)
   go(sm(36.411,39.619,t),a.x+2.482+phone*3.016,a.y-.873,a.z-4.327-phone*1.94,a.x+.263,a.y+.213,a.z)
-  go(t>=39.828?1:0,b.x-1.571-phone*.911,1.352,b.z+.826+phone*.724,eyes.x,eyes.y-.096,eyes.z)
+  portrait(t>=39.828?1:0)
   go(sm(42.116,47.981,t),b.x-5.427-phone*3.228,3.148,b.z+5.258+phone*2.409,b.x-.306,.996,b.z-1.192)
  }else if(mode===1)arbor(1)
  else if(mode===2)water(1)
+ else if(mode===4)portrait(1)
  else if(t<39.7)birds(1);else go(1,9.09,3.488,16.337,.411,1.423,11.29)
  let v=eye.clone().sub(target);cameraVersion=Math.atan2(v.x,v.z);cam.position.copy(eye);cam.lookAt(target)}
 
@@ -829,13 +965,13 @@ function manualCamera(){
  let cx=target.x+len*sin(phi)*cos(theta),z=target.z+len*cos(phi)*cos(theta),y=target.y+len*sin(theta)
  y=max(.093,y)
  cam.position.set(cx,y,z);cam.lookAt(target);cameraVersion=phi}
-function choose(k){heldOrbit=null;mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=["溪亭","桨边","滩上","归位"][mode]}
+function choose(k){heldOrbit=null;mode=k;manual=k!==0;yaw=pitch=0;rad=1;dirty=true;el('#view span').textContent=["随词","溪亭","桨边","滩上","人物"][mode]}
 function scrub(v){if(heldOrbit||mode)choose(0);t=cl(v,0,47.984);last=performance.now();dirty=true;el('#tip').hidden=true}
 function setPause(v){paused=v;let name=paused?'播放':'暂停';pauseButton.setAttribute('aria-label',name);pauseButton.title=name
 el('#pause path').setAttribute('d',paused?'M4 2L16 9 4 16Z':'M4 2h3v14H4zm7 0h3v14h-3z');last=performance.now();dirty=true}
 setPause(paused)
 pauseButton.onclick=()=>setPause(!paused)
-el('#home').onclick=()=>{let replay=!manual&&!mode;choose(0);if(replay){scrub(0);setPause(false)}};el('#view').onclick=()=>choose((mode+1)%4)
+el('#home').onclick=()=>{let replay=!manual&&!mode;choose(0);if(replay){scrub(0);setPause(false)}};el('#view').onclick=()=>choose((mode+1)%5)
 el('#reads').onclick=el('#read').onclick=()=>dialog.showModal();el('#close').onclick=()=>dialog.close()
 dialog.addEventListener('close',()=>{last=performance.now();dirty=true})
 dialog.addEventListener('click',e=>{if(e.target===dialog){let b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}})
@@ -893,8 +1029,8 @@ requestAnimationFrame(draw)}
 
 
 window.__qa=()=>{
-const p=[railAt,cupAt,eyesAt,bowP,bladeAt,leftP,rightP,lilyAt,petalAt,breakAt,firstBody,firstEye,rightWing,firstToe,knotAt,dayOrb.position]
-return {t,f,paused,mode,orbit:[yaw,pitch,rad],manual,locked:!!heldOrbit,homeMode,workshopStats,dialog:dialog.open,verse,phase,cam:cam.position.toArray(),target:target.toArray(),yaw:cameraVersion,pitch,rad,call,pulse:burst.toArray(),level:wind.value,flash,dim,exact,boatSpeed,first,second,wet,aloft,clearance,neckLength,lean,boat:skiff.position.toArray(),eyes:eyesAt.toArray(),tip:bladeAt.toArray(),pad:breakAt.toArray(),bud:petalAt.toArray(),heron:firstBody.toArray(),wing:rightWing.toArray(),projections:p.map(v=>v.clone().project(cam).toArray()),tri:r.info.render.triangles,calls:r.info.render.calls,dimensions:[can.width,can.height],low}}
+const p=[railAt,cupAt,eyesAt,bowP,bladeAt,leftP,rightP,lilyAt,petalAt,breakAt,firstBody,firstEye,rightWing,firstToe,knotAt,dayOrb.position,elbowLeft,elbowRight]
+return {t,f,paused,mode,orbit:[yaw,pitch,rad],manual,locked:!!heldOrbit,homeMode,workshopStats,dialog:dialog.open,verse,phase,cam:cam.position.toArray(),target:target.toArray(),yaw:cameraVersion,pitch,rad,call,pulse:burst.toArray(),level:wind.value,flash,dim,exact,grips:gripErrors.slice(),gaze:gaze.value.toArray(),strokeIndex,strokePhase,rowEffort,bladeDepth,bladeWaterline,elbows:[elbowLeft.toArray(),elbowRight.toArray()],shoulders:[shoulderLeft.toArray(),shoulderRight.toArray()],boatSpeed,first,second,wet,aloft,clearance,neckLength,lean,boat:skiff.position.toArray(),eyes:eyesAt.toArray(),tip:bladeAt.toArray(),pad:breakAt.toArray(),bud:petalAt.toArray(),heron:firstBody.toArray(),wing:rightWing.toArray(),projections:p.map(v=>v.clone().project(cam).toArray()),tri:r.info.render.triangles,calls:r.info.render.calls,dimensions:[can.width,can.height],low}}
 requestAnimationFrame(draw)})()
 
 </script></body></html>
